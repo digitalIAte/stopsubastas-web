@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOP Subastas · Tres direcciones de diseño</title>
+<meta name="description" content="Tres propuestas de portada para stopsubastas.com — PLAZO, UMBRAL y BALANZA.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161B1E; --ink-70:#444E54; --ink-45:#5F696F; --rule:#E2E0DB;
+  --bg:#FBFAF8; --bg-2:#F2F0EC;
+  --body:'General Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'DM Mono',ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.1}
+p{color:var(--ink-70)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-45)}
+
+.top{padding:64px 0 44px;border-bottom:1px solid var(--rule)}
+.top h1{font-size:clamp(31px,4.6vw,46px);font-weight:600;margin:16px 0 18px}
+.top p{font-size:18.5px;max-width:66ch}
+
+section{padding:64px 0}
+h2{font-size:25px;font-weight:600;margin-bottom:10px}
+.sub{margin-bottom:34px;max-width:64ch}
+
+.cards{display:grid;gap:20px}
+@media(min-width:880px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid var(--rule);border-radius:14px;background:#fff;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(22,27,30,.10)}
+.sw{height:106px;display:flex}
+.sw i{flex:1;height:100%;display:block}
+.body{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:22px;font-weight:600;margin:4px 0 4px}
+.card .idea{font-family:var(--mono);font-size:11px;color:var(--ink-45);letter-spacing:.04em;margin-bottom:14px}
+.card p{font-size:15px;flex:1}
+.meta{list-style:none;margin:18px 0 20px;font-size:13.5px;border-top:1px solid var(--rule);padding-top:14px}
+.meta li{display:flex;gap:10px;padding:4px 0;color:var(--ink-70)}
+.meta b{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-45);min-width:78px;flex:0 0 78px;padding-top:3px;font-weight:400}
+.go{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--ink);color:#fff;font-weight:500;font-size:15px;padding:13px 20px;border-radius:10px;
+  min-height:48px;transition:background .4s var(--ease)}
+.go:hover{background:#2E383D}
+.go span{font-family:var(--mono);font-size:15px}
+
+.bg{background:var(--bg-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid var(--rule);
+  border-radius:12px;overflow:hidden;min-width:680px}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:#F6F5F2;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-45);font-weight:400}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--ink-45);width:25%}
+.wrapx{overflow-x:auto}
+
+.notes{display:grid;gap:16px}
+@media(min-width:760px){.notes{grid-template-columns:1fr 1fr}}
+.note{border:1px solid var(--rule);border-radius:12px;padding:20px 22px;background:#fff}
+.note h4{font-size:16px;font-weight:600;margin-bottom:7px}
+.note p{font-size:14.5px}
+.ask{list-style:none;counter-reset:q;display:grid;gap:10px;max-width:760px}
+.ask li{counter-increment:q;background:#fff;border:1px solid var(--rule);border-radius:12px;
+  padding:15px 18px 15px 54px;position:relative;font-size:15.5px;color:var(--ink-70)}
+.ask li::before{content:counter(q);position:absolute;left:18px;top:15px;font-family:var(--mono);
+  font-size:13px;color:var(--ink-45)}
+.ask b{color:var(--ink);font-weight:600}
+footer{padding:40px 0;border-top:1px solid var(--rule);font-family:var(--mono);font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink-45)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="w">
+    <span class="tag">Nueva portada de stopsubastas.com · Octubre 2026</span>
+    <h1>Tres direcciones, tres clientes distintos</h1>
+    <p>No son la misma maqueta con tres paletas. Cada una organiza la página alrededor de una idea distinta —&nbsp;el calendario del procedimiento, la casa y el dinero que hay sobre la mesa&nbsp;— y cada una le habla a una persona distinta: la que acaba de recibir una notificación, la que está agotada y la que ya ha decidido vender. El contenido, los siete servicios y el modelo 90/10 son los mismos en las tres.</p>
+  </div>
+</div>
+
+<section>
+  <div class="w">
+    <h2>Las tres propuestas</h2>
+    <p class="sub">Ábralas a pantalla completa, y también en el móvil. Cada una lleva su etiqueta identificativa en la esquina inferior derecha.</p>
+    <div class="cards">
+
+      <article class="card">
+        <div class="sw"><i style="background:#2F4139"></i><i style="background:#5E7A52"></i><i style="background:#C08A2A"></i><i style="background:#8E1B1B"></i><i style="background:#FAF8F5"></i></div>
+        <div class="body">
+          <span class="tag">Propuesta A</span>
+          <h3>Plazo</h3>
+          <div class="idea">La página es el calendario del procedimiento</div>
+          <p>La ejecución hipotecaria avanza por seis fases, del primer impago al lanzamiento. La página es esa línea de tiempo: el visitante elige qué papel ha recibido, se localiza y lee qué se puede hacer todavía. El formulario pregunta si hay fecha señalada, para atender primero lo urgente.</p>
+          <ul class="meta">
+            <li><b>Dice</b><span>Sabemos exactamente dónde estás</span></li>
+            <li><b>Capta a</b><span>Quien acaba de recibir una notificación</span></li>
+            <li><b>Riesgo</b><span>Es la más densa de leer de las tres</span></li>
+            <li><b>Tipos</b><span>Switzer · IBM Plex Mono</span></li>
+          </ul>
+          <a class="go" href="plazo/">Ver propuesta <span>&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="sw"><i style="background:#1F2C26"></i><i style="background:#2F4139"></i><i style="background:#E9EFEA"></i><i style="background:#C9A227"></i><i style="background:#A51C1C"></i></div>
+        <div class="body">
+          <span class="tag">Propuesta B</span>
+          <h3>Umbral</h3>
+          <div class="idea">La página empieza por el final</div>
+          <p>Recupera el lema de las tarjetas, «Vuelve a vivir tranquilo», y lo pone solo en pantalla sobre la silueta de la casa del logo. Primero cuenta cómo es la vida cuando esto se acaba; el procedimiento llega después. El verde del logo lleva el peso y el granate queda para los botones.</p>
+          <ul class="meta">
+            <li><b>Dice</b><span>Esto va de tu casa, no de tu expediente</span></li>
+            <li><b>Capta a</b><span>Quien está agotado o siente vergüenza</span></li>
+            <li><b>Riesgo</b><span>Sin reseñas reales, la calidez convence menos</span></li>
+            <li><b>Tipos</b><span>Sentient · General Sans</span></li>
+          </ul>
+          <a class="go" href="umbral/">Ver propuesta <span>&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="sw"><i style="background:#14191C"></i><i style="background:#1A3F2E"></i><i style="background:#2F7A56"></i><i style="background:#9C1C1C"></i><i style="background:#F1EEE9"></i></div>
+        <div class="body">
+          <span class="tag">Propuesta C</span>
+          <h3>Balanza</h3>
+          <div class="idea">La página es la cuenta</div>
+          <p>Abre con un cálculo línea a línea: deuda reclamada, quita negociada, venta a precio real y lo que acaba en la cuenta del cliente. Después enfrenta los dos finales posibles del mismo inmueble. El 90/10, que en la web anterior estaba a media página, es aquí el argumento central.</p>
+          <ul class="meta">
+            <li><b>Dice</b><span>Aquí hay dinero tuyo; que lo cobres tú</span></li>
+            <li><b>Capta a</b><span>Quien ya ha asumido que vende</span></li>
+            <li><b>Riesgo</b><span>Puede sonar fría a quien quiere conservar la casa</span></li>
+            <li><b>Tipos</b><span>Clash Display · Satoshi · Roboto Mono</span></li>
+          </ul>
+          <a class="go" href="balanza/">Ver propuesta <span>&rarr;</span></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="bg">
+  <div class="w">
+    <h2>Comparadas</h2>
+    <p class="sub">Lo que cambia de una a otra, punto por punto.</p>
+    <div class="wrapx">
+      <table>
+        <thead><tr><th></th><th>Plazo</th><th>Umbral</th><th>Balanza</th></tr></thead>
+        <tbody>
+          <tr><td>Titular</td><td>Tu casa tiene fecha. Todavía puedes cambiarla.</td><td>Vuelve a vivir tranquilo</td><td>Tu casa vale más de lo que el fondo quiere pagar por ella</td></tr>
+          <tr><td>Lo primero que se ve</td><td>El selector «¿Qué has recibido?»</td><td>El lema y cuatro cifras de confianza</td><td>La cuenta, línea a línea</td></tr>
+          <tr><td>Argumento principal</td><td>Orientación: en cada fase hay salida</td><td>Alivio: nos ponemos nosotros</td><td>Dinero: el 90% es para ti</td></tr>
+          <tr><td>Color dominante</td><td>Papel claro con acento granate</td><td>Verde del logo</td><td>Verde y granate enfrentados</td></tr>
+          <tr><td>Tono</td><td>Preciso y directo</td><td>Cercano y pausado</td><td>Comercial y claro</td></tr>
+          <tr><td>Formulario</td><td>Pregunta si hay fecha señalada</td><td>El más corto y amable</td><td>Pide deuda y fase del caso</td></tr>
+          <tr><td>Servicio que destaca</td><td>Defensa hipotecaria y subastas</td><td>Cese del acoso telefónico</td><td>Gestión de venta a éxito</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <h2>Decisiones comunes a las tres</h2>
+    <p class="sub">Cambios respecto a la web anterior que se han aplicado en todas las propuestas.</p>
+    <div class="notes">
+      <div class="note"><h4>Se tutea</h4><p>Las tarjetas dicen «Vuelve a vivir tranquilo» y la web anterior trataba de usted. Se ha unificado en el tú de las tarjetas, que acorta la distancia con quien lo está pasando mal.</p></div>
+      <div class="note"><h4>Fuera la estética de bufete</h4><p>La serif romana con granate y dorado decía «despacho de abogados», y STOP Subastas no lo es. Las tres parten del logo real: la casa verde y la señal de stop.</p></div>
+      <div class="note"><h4>Hechos en lugar de garantías</h4><p>Frases como «absolutamente no le van a echar» se han sustituido por lo que sí se puede demostrar: el 90/10, el estudio gratuito, los 15 años y los 50 despachos.</p></div>
+      <div class="note"><h4>El aviso legal se mantiene</h4><p>El pie conserva íntegra la aclaración de que la dirección letrada la llevan despachos colegiados independientes.</p></div>
+      <div class="note"><h4>Sin fotografías</h4><p>No hay material fotográfico y se ha evitado la foto de archivo de la web anterior. Las tres funcionan sin fotos y mejoran con un retrato real de Óscar.</p></div>
+      <div class="note"><h4>Pensadas para el móvil</h4><p>El teléfono está siempre visible en la cabecera y se llama con un toque. Los botones y campos tienen tamaño de dedo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg">
+  <div class="w">
+    <h2>Lo que necesitamos de usted</h2>
+    <p class="sub">En las maquetas, los datos sin confirmar aparecen subrayados con línea de puntos. El logo de la cabecera es un redibujo provisional.</p>
+    <ol class="ask">
+      <li><b>El logo en vectorial.</b> El archivo original de la imprenta (SVG, AI o PDF).</li>
+      <li><b>El enlace al perfil de Google.</b> Para mostrar reseñas reales en la portada; hoy no aparece ninguna.</li>
+      <li><b>El plazo real de respuesta.</b> La web decía 48 horas. ¿Hay vía urgente si la subasta ya tiene fecha?</li>
+      <li><b>El ámbito de trabajo.</b> ¿Solo Alicante y provincia, Comunidad Valenciana o toda España?</li>
+      <li><b>Casos resueltos.</b> Un número aproximado y, si es posible, algún importe real anonimizado.</li>
+      <li><b>Un retrato suyo.</b> En este sector, una cara y un nombre generan más confianza que cualquier texto.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="w">STOP Subastas · Propuestas de portada · Preparado por Digitaliate</div>
+</footer>
+
+</body>
+</html>
