@@ -8,9 +8,9 @@ Tres direcciones de portada para que el cliente elija una y sobre ella se desarr
 
 | | Idea de partida | Dice de la marca | Capta a |
 |---|---|---|---|
-| [**Plazo**](plazo/) | La página es el calendario del procedimiento: seis fases, y en cada una qué se puede hacer | Sabemos exactamente dónde estás | Quien acaba de recibir una notificación |
-| [**Umbral**](umbral/) | La página empieza por el final: «Vuelve a vivir tranquilo» sobre la casa del logo | Esto va de tu casa, no de tu expediente | Quien está agotado o siente vergüenza |
-| [**Balanza**](balanza/) | La página es la cuenta: deuda, quita, venta y lo que te llevas | Aquí hay dinero tuyo; que lo cobres tú | Quien ya ha asumido que vende |
+| [**Plazo**](plazo/) | La página es el calendario del procedimiento: notificación anotada a boli y seis fases con un indicador fijo del margen de maniobra | Sabemos exactamente dónde estás | Quien acaba de recibir una notificación |
+| [**Umbral**](umbral/) | La página empieza por el final: una casa que se enciende, un interruptor antes/después y tres puertas que se abren | Esto va de tu casa, no de tu expediente | Quien está agotado o siente vergüenza |
+| [**Balanza**](balanza/) | La página es la cuenta: un simulador con deslizadores y una balanza que se inclina según el resultado | Aquí hay dinero tuyo; que lo cobres tú | Quien ya ha asumido que vende |
 
 La comparativa para presentar al cliente está en [`index.html`](index.html).
 
@@ -44,17 +44,18 @@ Aparecen en las maquetas subrayados con línea de puntos, para no inventarlos:
 - Número de casos resueltos e importes reales anonimizados
 - Logo en vectorial: el de la cabecera es un redibujo provisional a partir de la tarjeta
 
-Las cifras de la cuenta de **Balanza** son un ejemplo ilustrativo y así está rotulado en la maqueta. Hay que sustituirlas por un caso real anonimizado o mantener el rótulo.
+El simulador de **Balanza** arranca con cifras de ejemplo (120.000 € de deuda, 145.000 € de valor, quita del 40 %) y está rotulado como simulación orientativa. Conviene que Óscar valide los rangos de los deslizadores, sobre todo el de la quita (0–60 %), y el texto legal que lo acompaña.
 
 ## Contenido verificado
 
 La web está en mantenimiento; el contenido sale de la captura de Wayback Machine del 13 de abril de 2026 y de las tarjetas de visita: los siete servicios, los tres públicos (propietario, familiar o inquilino, comprador), el modelo 90/10, el estudio gratuito, los «más de 15 años» y «más de 50 despachos colaboradores», teléfono, correo, horario, dirección y el texto del aviso institucional del pie.
 
-Las descripciones de las seis fases de **Plazo** son redacción nueva, no texto del cliente: conviene que Óscar o uno de los despachos colaboradores las revise antes de publicar.
+Las descripciones de las seis fases de **Plazo** y las frases del antes/después de **Umbral** son redacción nueva, no texto del cliente: conviene que Óscar o uno de los despachos colaboradores las revise antes de publicar.
 
 ## Criterios técnicos aplicados
 
 - `prefers-reduced-motion` respetado en las tres.
 - Las animaciones de entrada llevan red de seguridad: si el `IntersectionObserver` no llega a dispararse, el contenido se muestra igualmente.
+- Sin JavaScript todo el contenido es visible: las pestañas, las puertas y el antes/después se muestran abiertos.
 - Objetivos táctiles de 44 px o más; los campos de formulario van envueltos en `<label>`.
 - Los formularios son de maqueta y no envían datos.

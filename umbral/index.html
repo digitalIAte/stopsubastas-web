@@ -6,8 +6,7 @@
 <title>STOP Subastas · Propuesta UMBRAL</title>
 <meta name="description" content="Vuelve a vivir tranquilo. Defendemos tu vivienda frente a subastas, desahucios y fondos buitre. Estudio gratuito. Alicante — Óscar Munar.">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@400,401,500,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <!-- El contenido solo se oculta si hay JS capaz de volver a mostrarlo -->
 <script>document.documentElement.classList.add('anim')</script>
 <style>
@@ -15,210 +14,272 @@
    STOP SUBASTAS · Propuesta B "UMBRAL"
    Tesis: esto no va de un procedimiento judicial, va de una casa.
    La página empieza por el final — cómo es la vida cuando esto
-   se acaba — y solo después explica el cómo. El verde del logo,
-   ignorado hasta ahora, lleva todo el peso. La silueta de la casa
-   es el motivo que se repite.
-   Riesgo asumido y contrarrestado: la calidez sin pruebas suena a
-   vendedor, así que el muro de hechos va inmediatamente después
-   del titular, no al final.
+   se acaba — y solo después explica el cómo.
+   Lenguaje visual: una casa dibujada a línea a la que se le van
+   encendiendo las luces. Todo lo que en la página "se enciende"
+   (ventanas, interruptor, puertas) es la misma idea: volver.
    ═══════════════════════════════════════════════════════════ */
 
 :root{
-  --verde:#2F4139; --verde-m:#3D5649; --verde-d:#1F2C26; --verde-cl:#E9EFEA;
+  --verde:#2F4139; --verde-d:#1F2C26; --verde-cl:#E6ECE7;
   --granate:#A51C1C; --granate-d:#8A1717;
-  --ink:#232A26; --ink-70:#515C55; --ink-45:#78827B; --ink-20:#C6CDC7;
-  --bg:#FBF9F5; --bg-2:#F3F0E9; --paper:#FFFFFF; --rule:#E4E0D7;
-  --arena:#C9A227;
+  --ink:#232A26; --ink-70:#515C55; --ink-45:#6F7972; --ink-20:#C6CDC7;
+  --bg:#F8F4EC; --bg-2:#EFEADF; --paper:#FFFDF8; --rule:#DFD9CB;
+  --luz:#F4BE4A; --luz-d:#8A6410;
   --head:'Sentient',Georgia,'Times New Roman',serif;
   --body:'General Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --ease:cubic-bezier(.22,.7,.12,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.68;
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.66;
   -webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-img{max-width:100%}
-:focus-visible{outline:2.5px solid var(--verde);outline-offset:3px;border-radius:2px}
-h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.015em;line-height:1.14}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--verde);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--head);font-weight:500;letter-spacing:-.02em;line-height:1.08}
+h1 i,h2 i{font-style:italic;font-weight:400}
 p{color:var(--ink-70)}
-.w{max-width:1100px;margin:0 auto;padding:0 24px}
-.wn{max-width:760px;margin:0 auto;padding:0 24px}
-.tag{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--ink-45);font-weight:600}
+.w{max-width:1140px;margin:0 auto;padding:0 24px}
+.tag{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-45);font-weight:600}
 .pend{border-bottom:1px dotted var(--granate);cursor:help}
 
-.anim .rise{opacity:0;transform:translateY(20px)}
-.rise{transition:opacity .85s var(--ease),transform .85s var(--ease)}
-.rise.on{opacity:1;transform:none}
+.rise{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.anim .rise{opacity:0;transform:translateY(22px)}
+.anim .rise.on{opacity:1;transform:none}
+/* titulares: suben palabra a palabra desde detrás de una línea */
+.lines span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.lines span b{display:inline-block;font-weight:inherit;transition:transform 1s var(--ease)}
+.anim .lines:not(.on) span b{transform:translateY(110%)}
+.lines span:nth-child(2) b{transition-delay:.07s} .lines span:nth-child(3) b{transition-delay:.14s}
+.lines span:nth-child(4) b{transition-delay:.21s} .lines span:nth-child(5) b{transition-delay:.28s}
+.lines span:nth-child(6) b{transition-delay:.35s} .lines span:nth-child(7) b{transition-delay:.42s}
+.lines span:nth-child(8) b{transition-delay:.49s}
 @media(prefers-reduced-motion:reduce){
-  .anim .rise{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
-  *{animation:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
 .flag{position:fixed;right:14px;bottom:14px;z-index:900;background:var(--verde);color:#fff;
-  font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;
-  padding:8px 14px;border-radius:999px;opacity:.9}
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;padding:8px 14px;border-radius:999px;opacity:.9}
 
 /* ── cabecera ─────────────────────────────────────────────── */
-header{position:sticky;top:0;z-index:800;background:rgba(251,249,245,.93);
+header{position:sticky;top:0;z-index:800;background:rgba(248,244,236,.92);
   backdrop-filter:saturate(1.5) blur(10px);border-bottom:1px solid var(--rule)}
-.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19.5px;letter-spacing:-.02em}
 .logo .mark{width:31px;height:31px;flex:0 0 31px}
 .logo .s{color:var(--granate)} .logo .b{color:var(--verde)}
 .hnav{display:none;gap:28px;font-size:15px;font-weight:500}
-.hnav a{color:var(--ink-70);transition:color .3s var(--ease)}
-.hnav a:hover{color:var(--verde)}
+.hnav a{color:var(--ink-70);transition:color .3s} .hnav a:hover{color:var(--verde)}
 .hcall{display:inline-flex;align-items:center;gap:9px;background:var(--verde);color:#fff;font-weight:600;
   font-size:15.5px;padding:11px 19px;border-radius:999px;min-height:46px;transition:background .3s var(--ease)}
 .hcall:hover{background:var(--verde-d)}
 @media(min-width:960px){.hnav{display:flex}}
 
-/* ── hero: la casa ────────────────────────────────────────── */
-.hero{position:relative;padding:92px 0 84px;overflow:hidden;text-align:center}
-/* la silueta del logo, enorme y en marca de agua, sostiene el titular */
-.hero .house{position:absolute;left:50%;top:50%;transform:translate(-50%,-48%);
-  width:min(760px,118vw);height:auto;color:var(--verde);opacity:.055;pointer-events:none}
-.hero-in{position:relative;z-index:2}
-.hero h1{font-size:clamp(42px,8.4vw,86px);margin-bottom:26px;color:var(--verde)}
-.hero .lead{font-size:clamp(18px,2.3vw,22px);max-width:34ch;margin:0 auto 38px;color:var(--ink-70)}
-.cta-row{display:flex;flex-wrap:wrap;gap:13px;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:16.5px;
-  padding:16px 30px;border-radius:999px;min-height:56px;transition:all .35s var(--ease);border:2px solid transparent}
-.btn-1{background:var(--granate);color:#fff;box-shadow:0 10px 26px rgba(165,28,28,.2)}
-.btn-1:hover{background:var(--granate-d);transform:translateY(-2px)}
-.btn-2{border-color:var(--ink-20);color:var(--verde);background:transparent}
-.btn-2:hover{border-color:var(--verde);background:var(--verde-cl)}
+/* ── hero ─────────────────────────────────────────────────── */
+.hero{padding:56px 0 30px;position:relative}
+.hero-g{display:grid;gap:26px;align-items:end}
+@media(min-width:920px){.hero-g{grid-template-columns:1.15fr .85fr;gap:30px}}
+.hero h1{font-size:clamp(50px,9vw,116px);color:var(--verde);line-height:.96;letter-spacing:-.035em;margin:18px 0 28px}
+.hero .lead{font-size:clamp(18px,2.1vw,21.5px);max-width:30ch;margin-bottom:32px;color:var(--ink)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:16.5px;
+  padding:16px 30px;border-radius:999px;min-height:56px;transition:all .35s var(--ease)}
+.btn-1{background:var(--granate);color:#fff}
+.btn-1:hover{background:var(--granate-d);transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(165,28,28,.6)}
+.btn-t{color:var(--verde);padding:16px 8px;border-radius:0;
+  background:linear-gradient(var(--verde),var(--verde)) 0 78%/100% 1.5px no-repeat}
+.btn-t:hover{background-size:100% 38%;background-image:linear-gradient(var(--verde-cl),var(--verde-cl))}
 
-/* ── muro de pruebas: va pronto a propósito ───────────────── */
-.proof{background:var(--verde);color:#fff;padding:0}
-.proof-in{display:grid;gap:1px;background:rgba(255,255,255,.14)}
-@media(min-width:680px){.proof-in{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1000px){.proof-in{grid-template-columns:repeat(4,1fr)}}
-.pf{background:var(--verde);padding:30px 26px;text-align:center}
-.pf b{display:block;font-family:var(--head);font-size:clamp(28px,3.6vw,40px);font-weight:700;
-  line-height:1;margin-bottom:9px;color:#fff;letter-spacing:-.02em}
-.pf span{font-size:14.5px;color:#C3D1C8;line-height:1.5;display:block}
+/* la casa: se dibuja y se le encienden las luces */
+.house{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;overflow:visible}
+.house .ln{fill:none;stroke:var(--verde);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.6s var(--ease)}
+.house .ln.t{stroke-width:2}
+.anim .house:not(.go) .ln{stroke-dashoffset:1}
+.house .ln:nth-of-type(2){transition-delay:.25s} .house .ln:nth-of-type(3){transition-delay:.5s}
+.house .ln:nth-of-type(4){transition-delay:.7s} .house .ln:nth-of-type(5){transition-delay:.85s}
+.house .ln:nth-of-type(6){transition-delay:1s} .house .ln:nth-of-type(7){transition-delay:1.1s}
+.house .ln:nth-of-type(8){transition-delay:1.2s} .house .ln:nth-of-type(9){transition-delay:1.3s}
+.house .win{fill:var(--luz);transition:opacity .7s ease}
+.house .glow{fill:var(--luz);opacity:.28;filter:blur(14px);transition:opacity 1.2s ease}
+.anim .house:not(.lit) .win,.anim .house:not(.lit) .glow{opacity:0}
+.house .w2{transition-delay:.45s} .house .w3{transition-delay:.9s} .house .w4{transition-delay:1.25s}
+.house .smoke circle{fill:none;stroke:var(--ink-20);stroke-width:2;opacity:0}
+.house.lit .smoke circle{animation:puff 5.5s ease-out infinite}
+.house .smoke circle:nth-child(2){animation-delay:1.8s} .house .smoke circle:nth-child(3){animation-delay:3.6s}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.5)}18%{opacity:.9}100%{opacity:0;transform:translate(16px,-58px) scale(1.5)}}
+.house .smoke circle{transform-box:fill-box;transform-origin:center}
 
-/* ── cómo es la vida después ──────────────────────────────── */
-.after{padding:92px 0}
-.after h2{font-size:clamp(28px,4.2vw,44px);text-align:center;margin-bottom:14px;color:var(--verde)}
-.after .sub{text-align:center;max-width:52ch;margin:0 auto 54px;font-size:18px}
-.states{display:grid;gap:22px}
-@media(min-width:800px){.states{grid-template-columns:repeat(3,1fr);gap:28px}}
-.st{text-align:center;padding:0 12px}
-.st .ring{width:66px;height:66px;margin:0 auto 20px;border-radius:50%;background:var(--verde-cl);
-  display:grid;place-items:center;color:var(--verde)}
-.st h3{font-size:21px;margin-bottom:10px;color:var(--verde)}
-.st p{font-size:16px}
+/* ── la frase de pruebas ──────────────────────────────────── */
+.proof{padding:54px 0 86px}
+.proof p{font-family:var(--head);font-size:clamp(25px,3.7vw,45px);line-height:1.24;color:var(--verde);letter-spacing:-.02em;max-width:24em}
+.proof mark{color:inherit;white-space:nowrap;padding:0 .12em;
+  background:linear-gradient(var(--luz),var(--luz)) 0 88%/100% .36em no-repeat;transition:background-size 1s var(--ease)}
+.anim .proof p:not(.on) mark{background-size:0 .36em}
+.proof mark:nth-of-type(2){transition-delay:.25s} .proof mark:nth-of-type(3){transition-delay:.5s} .proof mark:nth-of-type(4){transition-delay:.75s}
 
-/* ── da igual en qué punto estés ──────────────────────────── */
-.any{background:var(--bg-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:88px 0}
-.any h2{font-size:clamp(27px,3.9vw,40px);margin-bottom:14px;color:var(--verde);max-width:19ch}
-.any .sub{max-width:58ch;margin-bottom:44px;font-size:17.5px}
-.steps{display:grid;gap:14px}
-@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
-.sp{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:26px 24px;
-  transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
-.sp:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(35,42,38,.08)}
-.sp .n{font-family:var(--head);font-size:34px;font-weight:700;color:var(--arena);line-height:1;
-  display:block;margin-bottom:13px}
-.sp h3{font-size:19px;margin-bottom:9px;color:var(--verde)}
-.sp p{font-size:15.5px}
+/* ── antes / después: el interruptor ──────────────────────── */
+.ba{padding:90px 0;background:#DDDEDA;transition:background 1s var(--ease);position:relative}
+.ba.d{background:#F6E7BF}
+.ba-top{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:46px}
+.ba h2{font-size:clamp(32px,5vw,58px);color:var(--verde);max-width:13em}
+.sw{display:inline-flex;align-items:center;gap:14px;font-weight:600;font-size:15.5px;min-height:48px;user-select:none}
+.sw .trk{width:74px;height:40px;border-radius:999px;background:#9A9E99;position:relative;transition:background .5s var(--ease);flex:0 0 74px}
+.sw .trk::after{content:'';position:absolute;left:4px;top:4px;width:32px;height:32px;border-radius:50%;background:#fff;
+  transition:transform .5s cubic-bezier(.4,1.5,.5,1);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.ba.d .sw .trk{background:var(--verde)} .ba.d .sw .trk::after{transform:translateX(34px)}
+.sw .la{opacity:1;transition:opacity .4s} .sw .ld{opacity:.4;transition:opacity .4s}
+.ba.d .sw .la{opacity:.4} .ba.d .sw .ld{opacity:1}
+.pairs{list-style:none;border-top:1.5px solid rgba(35,42,38,.3)}
+.pairs li{border-bottom:1.5px solid rgba(35,42,38,.3);padding:22px 0;display:grid;gap:8px 28px;align-items:baseline}
+@media(min-width:760px){.pairs li{grid-template-columns:150px 1fr}}
+.pairs .k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink-70)}
+.pairs .v{display:grid;font-family:var(--head);font-size:clamp(23px,3.4vw,40px);line-height:1.16;letter-spacing:-.02em}
+.pairs .a,.pairs .d{grid-area:1/1;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.pairs .a{color:#5A605C} .pairs .d{color:var(--verde)}
+.js .ba:not(.d) .pairs .d{opacity:0;transform:translateY(12px)}
+.js .ba.d .pairs .a{opacity:0;transform:translateY(-12px)}
+html:not(.js) .pairs .a,html:not(.js) .pairs .d{grid-area:auto}
+html:not(.js) .sw{display:none}
+.pairs li:nth-child(2) .a,.pairs li:nth-child(2) .d{transition-delay:.08s}
+.pairs li:nth-child(3) .a,.pairs li:nth-child(3) .d{transition-delay:.16s}
+.pairs li:nth-child(4) .a,.pairs li:nth-child(4) .d{transition-delay:.24s}
 
-/* ── puertas: los tres públicos ───────────────────────────── */
-.doors{padding:92px 0}
-.doors h2{font-size:clamp(27px,3.9vw,40px);margin-bottom:14px;color:var(--verde)}
-.doors .sub{max-width:56ch;margin-bottom:46px;font-size:17.5px}
-.door-grid{display:grid;gap:20px}
-@media(min-width:880px){.door-grid{grid-template-columns:repeat(3,1fr)}}
-/* cada tarjeta es una puerta: arco arriba, línea de umbral abajo */
-.door{background:var(--paper);border:1px solid var(--rule);border-radius:150px 150px 18px 18px;
-  padding:46px 28px 28px;position:relative;overflow:hidden;
-  transition:border-color .45s var(--ease),transform .45s var(--ease)}
-.door:hover{border-color:var(--verde);transform:translateY(-4px)}
-.door::after{content:'';position:absolute;left:28px;right:28px;bottom:16px;height:3px;
-  border-radius:2px;background:var(--verde-cl)}
-.door .ico{width:36px;height:36px;color:var(--verde);margin:0 auto 16px;display:block}
-.door h3{font-size:20px;margin-bottom:11px;text-align:center;color:var(--verde)}
-.door p{font-size:15.5px;text-align:center;margin-bottom:16px}
-.door ul{list-style:none;font-size:15px;border-top:1px solid var(--rule);padding-top:15px}
-.door li{display:flex;gap:10px;padding:5px 0;color:var(--ink-70)}
-.door li svg{flex:0 0 16px;color:var(--verde);margin-top:5px}
+/* ── cómo va: tres pasos descolocados a propósito ─────────── */
+.how{padding:100px 0 90px}
+.how-head{max-width:640px;margin-bottom:54px}
+.how h2{font-size:clamp(32px,5vw,58px);color:var(--verde);margin:14px 0 18px}
+.steps{display:grid;gap:40px;counter-reset:s}
+@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr);gap:44px}
+  .sp:nth-child(2){margin-top:70px} .sp:nth-child(3){margin-top:140px}}
+.sp{counter-increment:s;border-top:1.5px solid var(--verde);padding-top:18px;position:relative}
+.sp::before{content:counter(s);font-family:var(--head);font-style:italic;font-size:92px;line-height:.8;color:var(--luz);
+  display:block;margin-bottom:16px;-webkit-text-stroke:1px var(--luz-d)}
+.sp h3{font-size:25px;color:var(--verde);margin-bottom:10px}
+.sp p{font-size:16.3px}
+
+/* ── puertas que se abren ─────────────────────────────────── */
+.doors{background:var(--bg-2);padding:96px 0 104px;border-top:1px solid var(--rule)}
+.doors-head{display:grid;gap:14px;margin-bottom:50px;align-items:end}
+@media(min-width:900px){.doors-head{grid-template-columns:1fr 1fr;gap:60px}}
+.doors h2{font-size:clamp(32px,5vw,58px);color:var(--verde);margin-top:14px}
+.door-grid{display:grid;gap:26px}
+@media(min-width:880px){.door-grid{grid-template-columns:repeat(3,1fr);gap:30px}}
+.door{position:relative;perspective:1500px;border-radius:190px 190px 6px 6px;background:var(--paper);
+  border:1.5px solid var(--verde);min-height:470px}
+.door .in{padding:78px 28px 30px;border-radius:inherit;height:100%;
+  background:radial-gradient(120% 60% at 50% 0,rgba(244,190,74,.34),transparent 70%)}
+.door h3{font-size:24px;text-align:center;color:var(--verde);margin-bottom:12px}
+.door p{font-size:15.6px;text-align:center;margin-bottom:18px}
+.door ul{list-style:none;font-size:15px;border-top:1px solid var(--rule)}
+.door li{padding:10px 0;border-bottom:1px solid var(--rule);color:var(--ink-70)}
+.leaf{position:absolute;inset:-1.5px;border-radius:inherit;background:var(--dc,var(--verde));color:#fff;z-index:3;
+  transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.5,.05,.2,1),box-shadow .4s,visibility 0s 1.1s;
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:30px;width:calc(100% + 3px)}
+.js .leaf{display:flex}
+.leaf::before{content:'';position:absolute;inset:16px;border:1.5px solid rgba(255,255,255,.28);border-radius:176px 176px 2px 2px;pointer-events:none}
+.leaf .t{font-family:var(--head);font-size:clamp(25px,2.7vw,32px);line-height:1.08;max-width:8em}
+.leaf .h{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;opacity:.75}
+.leaf .knob{position:absolute;right:30px;top:58%;width:15px;height:15px;border-radius:50%;background:var(--luz);
+  box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.leaf:hover{transform:rotateY(-14deg);box-shadow:24px 0 40px -22px rgba(0,0,0,.5)}
+.door.open .leaf{transform:rotateY(-104deg);visibility:hidden;pointer-events:none}
+.door:nth-child(2){--dc:var(--granate)} .door:nth-child(3){--dc:var(--verde-d)}
+@media(max-width:879px){.door{min-height:0;border-radius:150px 150px 6px 6px}.door .in{padding-top:64px}
+  .leaf::before{border-radius:136px 136px 2px 2px}}
 
 /* ── servicios ────────────────────────────────────────────── */
-.svc{background:var(--verde-d);color:#fff;padding:92px 0}
+.svc{background:var(--verde-d);color:#fff;padding:100px 0}
+.svc-g{display:grid;gap:40px}
+@media(min-width:920px){.svc-g{grid-template-columns:340px 1fr;gap:80px}}
 .svc .tag{color:#8FA396}
-.svc h2{font-size:clamp(27px,3.9vw,40px);color:#fff;margin:14px 0 14px;max-width:20ch}
-.svc .sub{color:#B7C6BC;max-width:58ch;margin-bottom:46px;font-size:17.5px}
-.svc-grid{display:grid;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);
-  border-radius:16px;overflow:hidden}
-@media(min-width:680px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1020px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
-.sv{background:var(--verde-d);padding:28px 26px;transition:background .4s var(--ease)}
-.sv:hover{background:#28362F}
-.sv h3{font-size:18px;color:#fff;margin-bottom:9px;font-family:var(--body);font-weight:600;letter-spacing:0}
-.sv p{font-size:15px;color:#B7C6BC}
+.svc h2{font-size:clamp(32px,4.6vw,52px);color:#fff;margin:14px 0 18px}
+.svc .sub{color:#B7C6BC;font-size:17px}
+.acc details{border-bottom:1px solid rgba(255,255,255,.18)}
+.acc details:first-child{border-top:1px solid rgba(255,255,255,.18)}
+.acc summary{list-style:none;cursor:pointer;padding:22px 46px 22px 0;font-family:var(--head);font-size:clamp(22px,2.7vw,30px);
+  letter-spacing:-.015em;position:relative;transition:color .3s,padding .35s var(--ease);line-height:1.15}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:hover{color:var(--luz);padding-left:10px}
+.acc summary::after{content:'';position:absolute;right:6px;top:50%;width:13px;height:13px;border-right:2px solid var(--luz);border-bottom:2px solid var(--luz);
+  transform:translateY(-70%) rotate(45deg);transition:transform .4s var(--ease)}
+.acc details[open] summary{color:var(--luz)}
+.acc details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.acc p{color:#C3D1C8;font-size:16.3px;padding:0 40px 26px 0;max-width:60ch}
 
 /* ── honorarios ───────────────────────────────────────────── */
-.fee{padding:92px 0;text-align:center}
-.fee h2{font-size:clamp(28px,4.4vw,46px);color:var(--verde);max-width:17ch;margin:14px auto 18px}
-.fee .lead{font-size:18.5px;max-width:54ch;margin:0 auto 44px}
-.bar{display:flex;max-width:620px;margin:0 auto 20px;border-radius:999px;overflow:hidden;
-  border:1px solid var(--rule);height:72px}
-.bar .you{flex:9;background:var(--verde);color:#fff;display:grid;place-items:center;
-  font-family:var(--head);font-size:26px;font-weight:700}
-.bar .us{flex:1;background:var(--bg-2);color:var(--ink-70);display:grid;place-items:center;
-  font-family:var(--head);font-size:17px;font-weight:700}
-.barlab{display:flex;max-width:620px;margin:0 auto 32px;font-size:13.5px;color:var(--ink-45);
-  letter-spacing:.06em;text-transform:uppercase;font-weight:600}
-.barlab .a{flex:9;text-align:center} .barlab .b{flex:1;text-align:center}
-.fee .note{font-size:16px;max-width:54ch;margin:0 auto}
+.fee{padding:100px 0}
+.fee h2{font-size:clamp(34px,5.6vw,68px);color:var(--verde);max-width:11em;margin:14px 0 22px}
+.fee .lead{font-size:18.5px;max-width:50ch;margin-bottom:42px;color:var(--ink)}
+.bar{display:flex;height:96px;border-radius:999px;overflow:hidden;border:1.5px solid var(--verde);max-width:880px}
+.bar .you{flex:0 0 90%;background:var(--verde);color:#fff;display:flex;align-items:center;padding:0 34px;white-space:nowrap;overflow:hidden;
+  font-family:var(--head);font-size:clamp(22px,3.6vw,40px);transition:flex-basis 1.5s var(--ease)}
+.anim .bar:not(.on) .you{flex-basis:0%;padding:0}
+.bar .us{flex:1;display:grid;place-items:center;font-family:var(--head);font-size:clamp(15px,2vw,21px);color:var(--verde);min-width:0}
+.fee .note{font-size:16px;max-width:56ch;margin-top:26px}
+
+/* ── preguntas ────────────────────────────────────────────── */
+.faq{background:var(--bg-2);border-top:1px solid var(--rule);padding:96px 0}
+.faq-g{display:grid;gap:36px}
+@media(min-width:920px){.faq-g{grid-template-columns:340px 1fr;gap:80px}}
+.faq h2{font-size:clamp(30px,4.2vw,48px);color:var(--verde);margin-top:14px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq details:first-child{border-top:1.5px solid var(--verde)}
+.faq summary{list-style:none;cursor:pointer;padding:21px 44px 21px 0;font-weight:600;font-size:18px;position:relative;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:4px;top:13px;font-family:var(--head);font-size:30px;font-weight:400;color:var(--granate);transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 30px 24px 0;font-size:16.3px;max-width:64ch}
 
 /* ── contacto ─────────────────────────────────────────────── */
-.contact{background:var(--bg-2);border-top:1px solid var(--rule);padding:92px 0}
-.c-grid{display:grid;gap:42px}
-@media(min-width:900px){.c-grid{grid-template-columns:1fr 1fr;gap:60px;align-items:start}}
-.contact h2{font-size:clamp(28px,4.2vw,44px);color:var(--verde);margin-bottom:16px;max-width:15ch}
-.contact .lead{font-size:18px;max-width:44ch;margin-bottom:30px}
-.cdata{list-style:none;font-size:16.5px}
-.cdata li{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--rule);align-items:flex-start}
-.cdata svg{flex:0 0 20px;color:var(--verde);margin-top:4px}
-.cdata b{font-weight:600;display:block}
-.cdata span{color:var(--ink-70);font-size:15px}
-.cdata a{border-bottom:1px solid var(--ink-20)}
-.cdata a:hover{color:var(--verde);border-color:var(--verde)}
-
-form{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:32px}
-form h3{font-size:22px;margin-bottom:7px;color:var(--verde)}
-form .fsub{font-size:15px;color:var(--ink-70);margin-bottom:24px}
+.contact{padding:100px 0}
+.c-grid{display:grid;gap:46px}
+@media(min-width:900px){.c-grid{grid-template-columns:1fr 1fr;gap:70px;align-items:start}}
+.contact h2{font-size:clamp(34px,5.4vw,64px);color:var(--verde);margin:14px 0 20px}
+.contact .lead{font-size:18px;max-width:40ch;margin-bottom:30px;color:var(--ink)}
+.bigtel{font-family:var(--head);font-size:clamp(36px,5.6vw,60px);color:var(--granate);line-height:1;display:inline-block;letter-spacing:-.02em;
+  background:linear-gradient(var(--luz),var(--luz)) 0 92%/0 .3em no-repeat;transition:background-size .5s var(--ease)}
+.bigtel:hover{background-size:100% .3em}
+.cdata{list-style:none;font-size:16px;margin-top:28px}
+.cdata li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--rule)}
+.cdata b{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-45);font-weight:600;padding-top:5px}
+.cdata a{border-bottom:1px solid var(--ink-20)} .cdata a:hover{color:var(--verde);border-color:var(--verde)}
+form{background:var(--paper);border:1.5px solid var(--verde);border-radius:150px 150px 10px 10px;padding:74px 30px 30px}
+form h3{font-size:27px;margin-bottom:8px;color:var(--verde);text-align:center}
+form .fsub{font-size:15px;margin-bottom:24px;text-align:center}
 label{display:block;margin-bottom:16px;font-size:14.5px;font-weight:600}
 label .lt{display:block;margin-bottom:7px}
-input,textarea{width:100%;font-family:var(--body);font-size:16px;padding:14px 15px;
-  border:1.5px solid var(--rule);border-radius:11px;background:var(--bg);color:var(--ink);
-  min-height:52px;transition:border-color .3s var(--ease)}
+input,textarea{width:100%;font-family:var(--body);font-size:16px;padding:14px 15px;border:1.5px solid var(--rule);border-radius:10px;
+  background:var(--bg);color:var(--ink);min-height:52px;transition:border-color .3s,background .3s}
 input:focus,textarea:focus{border-color:var(--verde);outline:none;background:#fff}
-textarea{min-height:108px;resize:vertical}
-.submit{width:100%;background:var(--granate);color:#fff;border:none;font-family:var(--body);font-weight:600;
-  font-size:17px;padding:17px;border-radius:999px;min-height:58px;cursor:pointer;
+textarea{min-height:104px;resize:vertical}
+.submit{width:100%;background:var(--granate);color:#fff;font-weight:600;font-size:17px;padding:17px;border-radius:999px;min-height:58px;
   transition:background .3s var(--ease);margin-top:6px}
 .submit:hover{background:var(--granate-d)}
-.formnote{font-size:13px;color:var(--ink-45);margin-top:15px;line-height:1.55}
+.formnote{font-size:13px;color:var(--ink-45);margin-top:15px;line-height:1.55;text-align:center}
+@media(max-width:520px){form{border-radius:110px 110px 10px 10px;padding:60px 22px 26px}}
 
 /* ── pie ──────────────────────────────────────────────────── */
 footer{background:var(--verde-d);color:#AFC0B4;padding:62px 0 34px;font-size:14.8px}
 .f-grid{display:grid;gap:34px;margin-bottom:38px}
 @media(min-width:800px){.f-grid{grid-template-columns:2fr 1fr 1fr}}
-footer h4{color:#fff;font-size:15px;margin-bottom:13px;font-family:var(--body);font-weight:600}
-footer p{color:#AFC0B4;font-size:14.8px;max-width:46ch}
-footer ul{list-style:none}
-footer li{padding:5px 0}
+footer h4{color:#fff;font-size:15px;margin-bottom:13px;font-weight:600}
+footer p{color:#AFC0B4;max-width:46ch}
+footer ul{list-style:none} footer li{padding:5px 0}
 footer a:hover{color:#fff;text-decoration:underline}
-.disclaimer{border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);
-  padding:22px 0;margin-bottom:22px;font-size:13.4px;color:#93A698;line-height:1.62}
-.legalbar{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;
-  font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#7D9084}
+footer .disclaimer{border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);
+  padding:22px 0;margin-bottom:22px;font-size:13.4px;color:#93A698;line-height:1.62;max-width:none}
+.legalbar{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#7D9084}
+
+.mbar{display:none}
+@media(max-width:700px){
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:850;border-top:1px solid var(--rule);background:var(--paper)}
+  .mbar a{min-height:56px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15.5px}
+  .mbar a:first-child{background:var(--granate);color:#fff} .mbar a:last-child{color:var(--verde)}
+  body{padding-bottom:56px} .flag{bottom:68px}
+}
 </style>
 </head>
 <body>
@@ -236,142 +297,126 @@ footer a:hover{color:#fff;text-decoration:underline}
       <span><span class="s">STOP</span><span class="b">Subastas</span></span>
     </a>
     <nav class="hnav">
-      <a href="#despues">Después</a>
+      <a href="#despues">Antes y después</a>
       <a href="#proceso">Cómo va</a>
       <a href="#servicios">Servicios</a>
+      <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="hcall" href="tel:+34603678093">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-      <span class="lbl">603 67 80 93</span>
+      603 67 80 93
     </a>
   </div>
 </header>
 
+<main>
+
 <section class="hero">
-  <svg class="house" viewBox="0 0 100 74" aria-hidden="true" fill="currentColor">
-    <path d="M4 40 L36 8 L68 40 V72 H4 Z"/>
-  </svg>
-  <div class="w hero-in">
-    <h1 class="rise">Vuelve a vivir tranquilo</h1>
-    <p class="lead rise">Deja de abrir el correo con miedo. Deja de no coger el teléfono. A partir de aquí nos ponemos nosotros.</p>
-    <div class="cta-row rise">
-      <a class="btn btn-1" href="#contacto">Pide tu cita gratuita</a>
-      <a class="btn btn-2" href="#proceso">Ver cómo funciona</a>
+  <div class="w hero-g">
+    <div>
+      <span class="tag rise">Óscar Munar · Asesoría jurídica y financiera</span>
+      <h1 class="lines"><span><b>Vuelve</b></span> <span><b>a</b></span> <span><b>vivir</b></span> <span><b><i>tranquilo</i></b></span></h1>
+      <p class="lead rise">Deja de abrir el correo con miedo. Deja de no coger el teléfono. A partir de aquí nos ponemos nosotros.</p>
+      <div class="cta-row rise">
+        <a class="btn btn-1" href="#contacto">Pide tu cita gratuita</a>
+        <a class="btn btn-t" href="#proceso">Ver cómo funciona</a>
+      </div>
     </div>
+
+    <svg class="house" id="house" viewBox="0 0 420 372" aria-hidden="true">
+      <circle class="glow" cx="142" cy="224" r="46"/><circle class="glow w2" cx="278" cy="224" r="46"/>
+      <circle class="glow w3" cx="210" cy="136" r="30"/><circle class="glow w4" cx="210" cy="296" r="40"/>
+      <rect class="win" x="120" y="202" width="44" height="44"/>
+      <rect class="win w2" x="256" y="202" width="44" height="44"/>
+      <circle class="win w3" cx="210" cy="136" r="16"/>
+      <path class="win w4" d="M194 330 V270 Q194 256 210 256 Q226 256 226 270 V330 Z" opacity=".55"/>
+      <path class="ln" pathLength="1" d="M14 331 C 110 327, 300 335, 406 330"/>
+      <path class="ln" pathLength="1" d="M92 330 C 91 280, 93 220, 92 172 L 210 72 L 329 171 C 328 220, 330 280, 329 330"/>
+      <path class="ln" pathLength="1" d="M68 190 L 210 60 L 353 189"/>
+      <path class="ln" pathLength="1" d="M270 112 V 80 H 297 V 136"/>
+      <path class="ln" pathLength="1" d="M190 330 V 268 Q 190 250 210 250 Q 230 250 230 268 V 330"/>
+      <path class="ln t" pathLength="1" d="M120 202 h44 v44 h-44 z M142 202 v44 M120 224 h44"/>
+      <path class="ln t" pathLength="1" d="M256 202 h44 v44 h-44 z M278 202 v44 M256 224 h44"/>
+      <path class="ln t" pathLength="1" d="M194 136 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0 M210 120 v32 M194 136 h32"/>
+      <path class="ln t" pathLength="1" d="M378 330 V 286 M364 286 h30 v-18 h-30 z M394 272 l10 -5"/>
+      <circle cx="221" cy="294" r="2.6" fill="#2F4139"/>
+      <g class="smoke"><circle cx="284" cy="66" r="7"/><circle cx="284" cy="66" r="7"/><circle cx="284" cy="66" r="7"/></g>
+    </svg>
   </div>
 </section>
 
 <section class="proof">
-  <div class="proof-in">
-    <div class="pf"><b>90%</b><span>De lo que se consigue en la venta es para ti. Nosotros cobramos el 10%.</span></div>
-    <div class="pf"><b>0 €</b><span>El estudio de viabilidad es gratuito y no te compromete a nada.</span></div>
-    <div class="pf"><b>+15</b><span>Años de experiencia en intermediación de deuda bancaria.</span></div>
-    <div class="pf"><b>+50</b><span>Despachos de abogados colaboradores por toda la red.</span></div>
+  <div class="w">
+    <p class="rise" id="proof">El estudio de tu caso cuesta <mark>0 €</mark>. Si se vende, el <mark>90 %</mark> de lo que se consigue es para ti. Llevamos <mark>más de 15 años</mark> negociando deuda bancaria, con <mark>más de 50 despachos</mark> de abogados detrás.</p>
   </div>
 </section>
 
-<section class="after" id="despues">
+<section class="ba" id="despues">
   <div class="w">
-    <h2 class="rise">Cómo es la vida cuando esto se acaba</h2>
-    <p class="sub rise">Antes de hablar de procedimientos, plazos y juzgados, conviene recordar a qué se juega.</p>
-    <div class="states">
-
-      <article class="st rise">
-        <div class="ring">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M18.5 14.9c.6.1 1.2.3 1.8.4a2 2 0 0 1 1.7 2v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-4.1-3.6"/><path d="M4.6 7.3A19.6 19.6 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9"/></svg>
-        </div>
-        <h3>El teléfono deja de sonar</h3>
-        <p>Exigimos el cese del acoso de las agencias de recobro y pasamos a ser nosotros quienes recibimos todas las comunicaciones. No volverán a llamar a tu familia ni a tu trabajo.</p>
-      </article>
-
-      <article class="st rise">
-        <div class="ring">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </div>
-        <h3>Vuelves a dormir</h3>
-        <p>Saber exactamente qué va a pasar y cuándo cambia las noches. Desde la primera reunión tienes un plan escrito, con fechas, y alguien que responde al teléfono cuando llamas.</p>
-      </article>
-
-      <article class="st rise">
-        <div class="ring">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M10 21v-7h4v7"/></svg>
-        </div>
-        <h3>Sigues en tu casa, o sales con dinero</h3>
-        <p>Si se puede conservar la vivienda, se pelea por ella. Y si lo mejor es vender, se negocia para que la diferencia acabe en tu cuenta y no en la de un inversor oportunista.</p>
-      </article>
-
+    <div class="ba-top">
+      <h2>Cómo cambia un día <i>cualquiera</i></h2>
+      <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Cambiar entre antes y después">
+        <span class="la">Antes</span><span class="trk"></span><span class="ld">Después</span>
+      </button>
     </div>
+    <ul class="pairs">
+      <li><span class="k">El teléfono</span><span class="v"><span class="a">Suena y no lo coges.</span><span class="d">Suena y es tu hermana.</span></span></li>
+      <li><span class="k">El buzón</span><span class="v"><span class="a">Da miedo abrirlo.</span><span class="d">Trae publicidad del súper.</span></span></li>
+      <li><span class="k">El plan</span><span class="v"><span class="a">Nadie te explica en qué punto estás.</span><span class="d">Lo tienes por escrito, con fechas.</span></span></li>
+      <li><span class="k">El fondo</span><span class="v"><span class="a">Hablas tú solo con ellos.</span><span class="d">Con ellos hablamos nosotros.</span></span></li>
+    </ul>
   </div>
 </section>
 
-<section class="any" id="proceso">
+<section class="how" id="proceso">
   <div class="w">
-    <span class="tag">Da igual en qué punto estés</span>
-    <h2 class="rise">Si hay subasta señalada, también</h2>
-    <p class="sub rise">Mucha gente llama tarde porque da por hecho que ya no hay nada que hacer. Casi nunca es verdad: hasta con fecha de desahucio en el calendario quedan cosas por intentar. Lo que cambia es cuántas opciones hay, no si las hay.</p>
+    <div class="how-head">
+      <span class="tag">Da igual en qué punto estés</span>
+      <h2 class="lines"><span><b>Si</b></span> <span><b>hay</b></span> <span><b>subasta</b></span> <span><b>señalada,</b></span> <span><b><i>también</i></b></span></h2>
+      <p class="rise">Mucha gente llama tarde porque da por hecho que ya no hay nada que hacer. Casi nunca es verdad: lo que cambia con el tiempo es cuántas opciones hay, no si las hay.</p>
+    </div>
     <div class="steps">
-
-      <article class="sp rise">
-        <span class="n">1</span>
-        <h3>Nos cuentas tu caso</h3>
-        <p>Por teléfono, por WhatsApp o en el despacho de Alicante. Traes los papeles que tengas, aunque estén sin abrir. No hace falta que entiendas nada de lo que ponen.</p>
-      </article>
-
-      <article class="sp rise">
-        <span class="n">2</span>
-        <h3>Estudiamos si tiene salida</h3>
-        <p>Gratis y sin compromiso. Te decimos con claridad qué se puede conseguir y qué no. Si no vemos recorrido, te lo decimos: es preferible a hacerte perder meses.</p>
-      </article>
-
-      <article class="sp rise">
-        <span class="n">3</span>
-        <h3>Nos ocupamos nosotros</h3>
-        <p>Asumimos la negociación con el banco o el fondo, y la parte judicial la llevan los abogados colegiados con los que colaboramos. Tú solo tienes que ir recuperando la vida.</p>
-      </article>
-
+      <article class="sp rise"><h3>Nos cuentas tu caso</h3><p>Por teléfono, por WhatsApp o en el despacho de Alicante. Traes los papeles que tengas, aunque estén sin abrir. No hace falta que entiendas lo que ponen.</p></article>
+      <article class="sp rise"><h3>Estudiamos si tiene salida</h3><p>Gratis y sin compromiso. Te decimos con claridad qué se puede conseguir y qué no. Si no vemos recorrido, te lo decimos: es preferible a hacerte perder meses.</p></article>
+      <article class="sp rise"><h3>Nos ocupamos nosotros</h3><p>Asumimos la negociación con el banco o el fondo, y la parte judicial la llevan los abogados colegiados con los que colaboramos. Tú vas recuperando la vida.</p></article>
     </div>
   </div>
 </section>
 
 <section class="doors">
   <div class="w">
-    <span class="tag">A quién defendemos</span>
-    <h2 class="rise">Tres puertas, la misma casa</h2>
-    <p class="sub rise">En una vivienda con una ejecución encima no solo hay un titular de hipoteca. Hay familias enteras, hay inquilinos con contrato, y a veces hay alguien que quiere comprarla y quedarse.</p>
+    <div class="doors-head">
+      <div><span class="tag">A quién defendemos</span><h2 class="lines"><span><b>Tres</b></span> <span><b>puertas,</b></span> <span><b>la</b></span> <span><b>misma</b></span> <span><b><i>casa</i></b></span></h2></div>
+      <p class="rise">En una vivienda con una ejecución encima no solo hay un titular de hipoteca. Hay familias, inquilinos con contrato y, a veces, alguien que quiere comprarla. Abre la tuya.</p>
+    </div>
     <div class="door-grid">
 
       <article class="door rise">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M10 21v-7h4v7"/></svg>
-        <h3>Eres el propietario</h3>
-        <p>Peleamos para que no pierdas tu hogar. Y si decides marcharte, que sea con capital en el bolsillo y no con una deuda a la espalda.</p>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fin del acoso telefónico y de las visitas</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Recuperación de lo cobrado de más</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Venta con quita y el 90% para ti</li>
-        </ul>
+        <button class="leaf" aria-expanded="false"><span class="t">Soy el propietario</span><span class="h">Abrir</span><i class="knob"></i></button>
+        <div class="in">
+          <h3>Eres el propietario</h3>
+          <p>Peleamos para que no pierdas tu hogar. Y si decides marcharte, que sea con capital en el bolsillo y no con una deuda a la espalda.</p>
+          <ul><li>Fin del acoso telefónico y de las visitas</li><li>Recuperación de lo cobrado de más</li><li>Venta con quita y el 90 % para ti</li></ul>
+        </div>
       </article>
 
       <article class="door rise">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/></svg>
-        <h3>Eres familiar o inquilino</h3>
-        <p>Nadie puede echarte de forma exprés. La Ley de Arrendamientos Urbanos te ampara y quien se adjudique la vivienda tiene que respetar tu contrato.</p>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Notificación al juzgado de tu situación</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Indemnización negociada si prefieres salir</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Abogados para defender tus derechos</li>
-        </ul>
+        <button class="leaf" aria-expanded="false"><span class="t">Soy familiar o inquilino</span><span class="h">Abrir</span><i class="knob"></i></button>
+        <div class="in">
+          <h3>Eres familiar o inquilino</h3>
+          <p>La Ley de Arrendamientos Urbanos te ampara: quien se adjudique la vivienda tiene que respetar tu contrato y sus plazos.</p>
+          <ul><li>Notificación al juzgado de tu situación</li><li>Indemnización negociada si prefieres salir</li><li>Abogados para defender tus derechos</li></ul>
+        </div>
       </article>
 
       <article class="door rise">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
-        <h3>Quieres comprarla</h3>
-        <p>Junto con el propietario trazamos la estrategia legal y financiera para que puedas adquirir la propiedad libre de cargas.</p>
-        <ul>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Precio real de mercado, no de subasta</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cargas liberadas en el mismo acto notarial</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Todas las partes de acuerdo antes de firmar</li>
-        </ul>
+        <button class="leaf" aria-expanded="false"><span class="t">Quiero comprarla</span><span class="h">Abrir</span><i class="knob"></i></button>
+        <div class="in">
+          <h3>Quieres comprarla</h3>
+          <p>Junto con el propietario trazamos la estrategia legal y financiera para que puedas adquirirla libre de cargas.</p>
+          <ul><li>Precio real de mercado, no de subasta</li><li>Cargas liberadas en el mismo acto notarial</li><li>Todas las partes de acuerdo antes de firmar</li></ul>
+        </div>
       </article>
 
     </div>
@@ -379,32 +424,44 @@ footer a:hover{color:#fff;text-decoration:underline}
 </section>
 
 <section class="svc" id="servicios">
-  <div class="w">
-    <span class="tag">En qué trabajamos</span>
-    <h2>Un expediente nunca es un solo problema</h2>
-    <p class="sub">Normalmente hay deuda, acoso telefónico, ficheros de morosidad y cláusulas mal cobradas. Todo a la vez, y todo se atiende a la vez.</p>
-    <div class="svc-grid">
-      <article class="sv"><h3>Gestión de venta a éxito</h3><p>Quita negociada con el fondo, venta a comprador finalista al precio real y el 90% del diferencial para ti. Funciona incluso si la vivienda ya es del banco.</p></article>
-      <article class="sv"><h3>Defensa hipotecaria y subastas</h3><p>Actuación de urgencia para paralizar subastas inminentes y suspender lanzamientos, defendiendo el derecho de permanencia.</p></article>
-      <article class="sv"><h3>Ley de Segunda Oportunidad</h3><p>Exoneración del Pasivo Insatisfecho para cancelar legalmente las deudas de particulares, autónomos y empresas.</p></article>
-      <article class="sv"><h3>Cese del acoso telefónico</h3><p>Fin de las llamadas a ti, a tu entorno y a tu lugar de trabajo. Las comunicaciones pasan a nosotros.</p></article>
-      <article class="sv"><h3>Baja de ficheros de morosidad</h3><p>Cancelación urgente en ASNEF, Equifax y Badexcug, con reclamación por derecho al honor cuando procede.</p></article>
-      <article class="sv"><h3>Reclamaciones bancarias</h3><p>Nulidad de cláusulas abusivas en hipotecas, préstamos y tarjetas revolving para recuperar lo cobrado de más.</p></article>
+  <div class="w svc-g">
+    <div>
+      <span class="tag">En qué trabajamos</span>
+      <h2>Un expediente nunca es <i>un solo</i> problema</h2>
+      <p class="sub">Normalmente hay deuda, acoso telefónico, ficheros de morosidad y cláusulas mal cobradas. Todo a la vez, y todo se atiende a la vez.</p>
+    </div>
+    <div class="acc">
+      <details name="svc" open><summary>Cese del acoso telefónico</summary><p>Las agencias de recobro usan el acoso sistemático para quebrar la voluntad del deudor. Exigimos el fin de las llamadas a ti, a tu entorno y a tu trabajo, y las comunicaciones pasan a nosotros.</p></details>
+      <details name="svc"><summary>Defensa hipotecaria y subastas</summary><p>Actuación de urgencia para paralizar subastas inminentes y suspender lanzamientos, defendiendo el derecho de permanencia de propietarios, familiares e inquilinos con contrato vigente.</p></details>
+      <details name="svc"><summary>Gestión de venta a éxito</summary><p>Quita negociada con el fondo, venta a un comprador finalista al precio real y el 90 % del diferencial para ti. Funciona incluso si la vivienda ya es del banco y sigues viviendo en ella.</p></details>
+      <details name="svc"><summary>Ley de Segunda Oportunidad</summary><p>Si la deuda es inasumible, los abogados tramitan la Exoneración del Pasivo Insatisfecho para cancelar legalmente las deudas de particulares, autónomos y empresas.</p></details>
+      <details name="svc"><summary>Baja de ficheros de morosidad</summary><p>Cancelación urgente en ASNEF, Equifax y Badexcug, con reclamación por vulneración del derecho al honor cuando procede.</p></details>
+      <details name="svc"><summary>Reclamaciones bancarias</summary><p>Nulidad de cláusulas abusivas en hipotecas, préstamos y tarjetas revolving para recuperar lo cobrado de más: gastos de formalización, comisiones ilícitas, intereses usurarios.</p></details>
+      <details name="svc"><summary>Intermediación jurídica</summary><p>Más de 50 despachos colaboradores cubriendo todas las áreas legales. Te buscamos el abogado que resuelva tu problema concreto.</p></details>
     </div>
   </div>
 </section>
 
 <section class="fee">
-  <div class="wn">
+  <div class="w">
     <span class="tag">Honorarios</span>
-    <h2>Hasta que tú no ganes, nosotros tampoco</h2>
-    <p class="lead">Del diferencial que queda tras liquidar la deuda, tú te llevas el 90%. Esa es toda la letra pequeña.</p>
-    <div class="bar">
-      <div class="you">90% para ti</div>
-      <div class="us">10%</div>
-    </div>
-    <div class="barlab"><span class="a">Tu parte</span><span class="b">La nuestra</span></div>
+    <h2 class="lines"><span><b>Hasta</b></span> <span><b>que</b></span> <span><b>tú</b></span> <span><b>no</b></span> <span><b>ganes,</b></span> <span><b><i>nosotros</i></b></span> <span><b><i>tampoco</i></b></span></h2>
+    <p class="lead rise">Del diferencial que queda tras liquidar la deuda, tú te llevas el 90 %. Esa es toda la letra pequeña.</p>
+    <div class="bar" id="bar"><div class="you">90 % para ti</div><div class="us">10 %</div></div>
     <p class="note">El estudio inicial es gratuito y la mayoría de procedimientos se trabajan a éxito: los honorarios se cobran únicamente cuando ganas el caso, recuperas tu dinero o se cierra la venta.</p>
+  </div>
+</section>
+
+<section class="faq" id="preguntas">
+  <div class="w faq-g">
+    <div><span class="tag">Preguntas frecuentes</span><h2>Lo que casi todo el mundo pregunta <i>primero</i></h2></div>
+    <div>
+      <details open><summary>Todo el mundo me dice que van a subastar mi casa. ¿Qué es eso?</summary><p>El banco no puede quitarte la vivienda si no es mediante un procedimiento judicial, que termina cuando el juzgado saca el inmueble a subasta pública en el BOE. Si las pujas superan la deuda, el sobrante va a otros acreedores o a ti; eso ocurre pocas veces, y por eso conviene actuar antes.</p></details>
+      <details><summary>¿Puedo vender mi vivienda si ya está en ejecución?</summary><p>Sí, y suele ser la salida más rentable si tienes otro lugar donde vivir. Se negocia una reducción de la deuda con el fondo, se busca comprador y todo se firma en un mismo acto notarial que te libera de las cargas.</p></details>
+      <details><summary>Soy inquilino y ha llegado un embargo del propietario. ¿Me van a echar?</summary><p>La Ley de Arrendamientos Urbanos te ampara si tienes los papeles en regla: quien se adjudique la vivienda debe subrogarse en tu contrato. Notificamos tu situación al juzgado o negociamos una indemnización, lo que prefieras.</p></details>
+      <details><summary>El banco ya se ha quedado mi casa. ¿Queda algo por hacer?</summary><p>Sí. Si quieres irte, se puede negociar un capital para empezar de nuevo: no aceptes la oferta del fondo sin una valoración. Si no quieres o no puedes irte, los abogados colaboradores estudian tu caso para defender tu permanencia.</p></details>
+      <details><summary>¿Cuánto cuesta? ¿Hay que pagar por adelantado?</summary><p>El estudio de viabilidad es gratuito y la gran mayoría de procedimientos se trabajan a éxito: se cobra cuando ganas el caso, recuperas tu dinero o se efectúa la venta.</p></details>
+    </div>
   </div>
 </section>
 
@@ -412,34 +469,21 @@ footer a:hover{color:#fff;text-decoration:underline}
   <div class="w c-grid">
     <div>
       <span class="tag">Hablemos</span>
-      <h2 class="rise">La primera llamada no cuesta nada</h2>
-      <p class="lead rise">Ni te va a comprometer a nada. Cuéntanos qué ha pasado y te decimos con franqueza si hay salida.</p>
+      <h2 class="lines"><span><b>La</b></span> <span><b>primera</b></span> <span><b>llamada</b></span> <span><b>no</b></span> <span><b>cuesta</b></span> <span><b><i>nada</i></b></span></h2>
+      <p class="lead rise">Ni te compromete a nada. Cuéntanos qué ha pasado y te decimos con franqueza si hay salida.</p>
+      <a class="bigtel" href="tel:+34603678093">603 67 80 93</a>
       <ul class="cdata">
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
-          <div><b><a href="tel:+34603678093">603 67 80 93</a></b><span>También por WhatsApp</span></div>
-        </li>
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
-          <div><b><a href="mailto:contacto@stopsubastas.com">contacto@stopsubastas.com</a></b><span>Te respondemos en <span class="pend" title="Dato pendiente de confirmar con STOP Subastas">48 horas</span></span></div>
-        </li>
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          <div><b>Lunes a viernes, 9:00–20:00</b><span>Sábados de 9:00 a 13:00</span></div>
-        </li>
-        <li>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <div><b>C/ Astrónomo Comas Sola 1, Alicante</b><span>03007 · Atendemos en <span class="pend" title="Dato pendiente de confirmar: ámbito geográfico real">toda España</span></span></div>
-        </li>
+        <li><b>WhatsApp</b><span><a href="https://wa.me/34603678093">Escríbenos al mismo número</a></span></li>
+        <li><b>Correo</b><span><a href="mailto:contacto@stopsubastas.com">contacto@stopsubastas.com</a> · respuesta en <span class="pend" title="Dato pendiente de confirmar con STOP Subastas">48 horas</span></span></li>
+        <li><b>Horario</b><span>Lunes a viernes, 9:00–20:00 · Sábados, 9:00–13:00</span></li>
+        <li><b>Despacho</b><span>C/ Astrónomo Comas Sola 1, 03007 Alicante · Atendemos en <span class="pend" title="Dato pendiente de confirmar: ámbito geográfico real">toda España</span></span></li>
       </ul>
     </div>
-
     <form onsubmit="return false">
       <h3>Pide tu cita gratuita</h3>
       <p class="fsub">Sin compromiso y con total confidencialidad.</p>
       <label><span class="lt">Nombre y apellidos</span><input type="text" name="nombre" autocomplete="name"></label>
       <label><span class="lt">Teléfono</span><input type="tel" name="telefono" autocomplete="tel" inputmode="tel"></label>
-      <label><span class="lt">Correo electrónico</span><input type="email" name="email" autocomplete="email"></label>
       <label><span class="lt">Cuéntanos qué ha pasado</span><textarea name="caso" placeholder="Con lo que recuerdes basta. Ya preguntaremos lo que falte."></textarea></label>
       <button class="submit" type="submit">Enviar y pedir cita</button>
       <p class="formnote">Maqueta de presentación: el formulario no envía datos. Al enviarlo aceptarías la Política de Privacidad y Protección de Datos.</p>
@@ -447,63 +491,78 @@ footer a:hover{color:#fff;text-decoration:underline}
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="w">
     <div class="f-grid">
-      <div>
-        <h4>STOP Subastas</h4>
-        <p>Consultoría estratégica especializada en la defensa del patrimonio inmobiliario, reestructuración de deudas y defensa frente a prácticas abusivas de entidades financieras y fondos de inversión.</p>
-      </div>
-      <div>
-        <h4>Contacto</h4>
-        <ul>
-          <li><a href="tel:+34603678093">603 67 80 93</a></li>
-          <li><a href="mailto:contacto@stopsubastas.com">contacto@stopsubastas.com</a></li>
-          <li>C/ Astrónomo Comas Sola 1</li>
-          <li>03007 Alicante</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Legal y transparencia</h4>
-        <ul>
-          <li><a href="#">Aviso legal y LSSICE</a></li>
-          <li><a href="#">Política de privacidad</a></li>
-          <li><a href="#">Política de cookies</a></li>
-        </ul>
-      </div>
+      <div><h4>STOP Subastas</h4><p>Consultoría estratégica especializada en la defensa del patrimonio inmobiliario, reestructuración de deudas y defensa frente a prácticas abusivas de entidades financieras y fondos de inversión.</p></div>
+      <div><h4>Contacto</h4><ul><li><a href="tel:+34603678093">603 67 80 93</a></li><li><a href="mailto:contacto@stopsubastas.com">contacto@stopsubastas.com</a></li><li>C/ Astrónomo Comas Sola 1</li><li>03007 Alicante</li></ul></div>
+      <div><h4>Legal y transparencia</h4><ul><li><a href="#">Aviso legal y LSSICE</a></li><li><a href="#">Política de privacidad</a></li><li><a href="#">Política de cookies</a></li></ul></div>
     </div>
     <p class="disclaimer">STOP Subastas actúa exclusivamente en calidad de consultoría estratégica patrimonial y financiera. En cumplimiento del Estatuto General de la Abogacía Española, toda actuación que requiera dirección letrada, firma de escritos judiciales o representación en tribunales es derivada y ejecutada íntegramente por despachos de abogados independientes inscritos en el Ilustre Colegio de Abogados correspondiente, con quienes se mantienen acuerdos de colaboración.</p>
-    <div class="legalbar">
-      <span>© 2026 STOP Subastas · Óscar Munar Gisbert</span>
-      <span>Maqueta de presentación</span>
-    </div>
+    <div class="legalbar"><span>© 2026 STOP Subastas · Óscar Munar Gisbert</span><span>Maqueta de presentación</span></div>
   </div>
 </footer>
 
+<div class="mbar">
+  <a href="tel:+34603678093">Llamar ahora</a>
+  <a href="https://wa.me/34603678093">WhatsApp</a>
+</div>
+
 <script>
 (function(){
+  var root = document.documentElement;
+  root.classList.add('js');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var showAll = function(){ document.documentElement.classList.remove('anim'); };
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
-  if (reduce) { showAll(); return; }
+  /* ── interruptor antes / después ──────────────────────────── */
+  var ba = $('#despues'), sw = $('#sw'), touched = false;
+  function setBA(d){ ba.classList.toggle('d', d); sw.setAttribute('aria-checked', d); }
+  sw.addEventListener('click', function(){ touched = true; setBA(!ba.classList.contains('d')); });
+
+  /* ── puertas ──────────────────────────────────────────────── */
+  $$('.leaf').forEach(function(l){
+    l.addEventListener('click', function(){
+      l.parentNode.classList.add('open');
+      l.setAttribute('aria-expanded', 'true');
+    });
+  });
+
+  /* ── entradas ─────────────────────────────────────────────── */
+  var house = $('#house');
+  var showAll = function(){ root.classList.remove('anim'); house.classList.add('lit'); };
+  if (reduce || !('IntersectionObserver' in window)) { showAll(); setBA(true); return; }
+
+  setTimeout(function(){ house.classList.add('go'); }, 250);
+  setTimeout(function(){ house.classList.add('lit'); }, 2100);
 
   var obs = new IntersectionObserver(function(entries, o){
     entries.forEach(function(e, i){
       if (!e.isIntersecting) return;
-      setTimeout(function(){ e.target.classList.add('on'); }, i * 70);
+      setTimeout(function(){ e.target.classList.add('on'); }, i * 110);
       o.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -10% 0px', threshold: .1 });
-  document.querySelectorAll('.rise').forEach(function(el){ obs.observe(el); });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: .15 });
+  $$('.rise,.lines,#bar').forEach(function(el){ obs.observe(el); });
+
+  /* el interruptor se enciende solo la primera vez que se ve, para enseñar que se puede tocar */
+  var bo = new IntersectionObserver(function(es){
+    if (!es[0].isIntersecting) return;
+    bo.disconnect();
+    setTimeout(function(){ if (!touched) setBA(true); }, 1500);
+  }, { threshold: .55 });
+  bo.observe(ba);
 
   /* Red de seguridad: si el observador no ha revelado nada (pestaña en
      segundo plano, prerender, motor sin soporte), se muestra todo tal cual.
      Nunca puede quedarse la página en blanco por culpa de una animación. */
-  setTimeout(function(){ if (!document.querySelector('.rise.on')) showAll(); }, 1600);
+  var safety = function(){ if (!document.querySelector('.rise.on,.lines.on')) showAll(); };
+  setTimeout(safety, 1800);
   document.addEventListener('visibilitychange', function(){
-    if (document.visibilityState === 'visible') {
-      setTimeout(function(){ if (!document.querySelector('.rise.on')) showAll(); }, 400);
-    }
+    if (document.visibilityState === 'visible') setTimeout(safety, 500);
   });
 })();
 </script>
