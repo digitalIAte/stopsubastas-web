@@ -225,16 +225,32 @@ header{position:sticky;top:0;z-index:800;background:rgba(247,244,238,.93);
 .fee h2{font-size:clamp(30px,4.2vw,48px);color:#fff;margin:14px 0 18px}
 .fee .lead{color:#D2DCD6;font-size:17.5px;max-width:48ch}
 .fee .note2{margin-top:18px;font-size:15px;color:#B4C5BA;max-width:48ch}
-.split .row{display:flex;height:120px;gap:5px}
-.split .you{flex:0 0 90%;background:#fff;color:var(--verde);padding:18px 22px;overflow:hidden;white-space:nowrap;
-  transition:flex-basis 1.3s var(--ease) .2s;display:flex;flex-direction:column;justify-content:flex-end}
-.anim .split:not(.on) .you{flex-basis:0%;padding-left:0;padding-right:0}
-.split .us{flex:1;background:rgba(255,255,255,.14);display:flex;flex-direction:column;justify-content:flex-end;
-  padding:18px 8px;overflow:hidden;min-width:0}
-.split .pct{font-size:clamp(44px,7vw,72px);font-weight:700;letter-spacing:-.05em;line-height:.9}
-.split .us .pct{font-size:clamp(15px,2.2vw,22px);letter-spacing:-.02em}
-.split .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;margin-top:8px;opacity:.75}
-.split .hand{color:#FFE9A8;font-size:26px;display:block;margin-top:16px;transform:rotate(-1.5deg);text-align:right}
+.zero{text-align:right}
+.zero .pct{display:block;font-size:clamp(110px,19vw,230px);font-weight:700;letter-spacing:-.06em;line-height:.82;color:#fff;white-space:nowrap}
+.zero .who{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#B4C5BA;margin-top:14px}
+.zero .hand{color:#FFE9A8;font-size:26px;display:block;margin-top:14px;transform:rotate(-1.5deg)}
+@media(max-width:899px){.zero{text-align:left}}
+
+/* ── quiénes somos ────────────────────────────────────────── */
+.about{padding:92px 0 30px}
+.about-g{display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.about-g{grid-template-columns:.8fr 1.2fr;gap:70px}}
+.about h2{font-size:clamp(30px,4.4vw,50px);margin:12px 0 20px}
+.about p{font-size:17.5px;max-width:54ch;margin-bottom:14px}
+.foto{position:relative;max-width:360px;margin:0 auto;transform:rotate(-2deg)}
+.foto::before{content:'';position:absolute;left:50%;top:-13px;width:104px;height:28px;margin-left:-52px;
+  background:rgba(255,226,130,.72);transform:rotate(3deg);z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ph-img{aspect-ratio:4/5;background:var(--paper);border:10px solid var(--paper);
+  box-shadow:0 22px 44px -18px rgba(40,30,10,.34),0 2px 5px rgba(40,30,10,.1);display:grid;place-items:center;
+  background-image:repeating-linear-gradient(135deg,#E9E3D6 0 10px,#F1ECE1 10px 20px);background-clip:padding-box}
+.ph-img span{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-70);
+  text-align:center;background:var(--paper);padding:10px 14px;line-height:1.5}
+.foto figcaption{font-size:24px;text-align:center;margin-top:14px}
+.facts{list-style:none;border-top:2px solid var(--ink);margin-top:26px;max-width:540px}
+.facts li{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--rule)}
+.facts b{font-size:27px;letter-spacing:-.03em;color:var(--granate)}
+.facts span{font-size:15.8px;color:var(--ink-70)}
+
 
 /* ── servicios: índice, no rejilla de tarjetas ────────────── */
 .svc{padding:92px 0 60px}
@@ -362,7 +378,7 @@ footer .disclaimer{border-top:1px solid #333B42;border-bottom:1px solid #333B42;
     </a>
     <nav class="hnav">
       <a href="#linea">Tu situación</a>
-      <a href="#honorarios">Honorarios</a>
+      <a href="#nosotros">Quiénes somos</a>
       <a href="#servicios">Servicios</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
@@ -482,12 +498,12 @@ footer .disclaimer{border-top:1px solid #333B42;border-bottom:1px solid #333B42;
           <div class="can"><b>Qué se hace</b><span>Hay que contestar dentro de plazo. Se presenta oposición si procede, se negocia una quita con el fondo y se ordena la documentación para las alternativas que sigan abiertas.</span></div>
         </article>
 
-        <article class="ph warn" id="f4" data-n="04" data-t="Subasta pública en el BOE" data-m="40" data-l="urgente" data-h="Vender antes del remate lo cambia todo.">
+        <article class="ph warn" id="f4" data-n="04" data-t="Subasta pública en el BOE" data-m="40" data-l="urgente" data-h="Todavía se puede pedir que se pare.">
           <span class="dot"></span>
           <span class="ph-n">Fase 04 · <b>Urgente</b></span>
           <h3>Subasta pública en el BOE</h3>
           <p>El inmueble sale a subasta y cualquiera puede pujar. Si las pujas no superan la deuda —que es lo habitual— puedes quedarte sin casa y además seguir debiendo dinero.</p>
-          <div class="can"><b>Qué se hace</b><span>Se negocia una quita con el fondo y se busca comprador finalista para vender antes del remate, al precio real de mercado y no al de subasta.</span></div>
+          <div class="can"><b>Qué se hace</b><span>Se actúa de urgencia para pedir la paralización de la subasta y, en paralelo, se negocia con el fondo antes del remate.</span></div>
         </article>
 
         <article class="ph late" id="f5" data-n="05" data-t="Adjudicación" data-m="26" data-l="estrecho" data-h="Sigues dentro: esa es tu fuerza.">
@@ -495,7 +511,7 @@ footer .disclaimer{border-top:1px solid #333B42;border-bottom:1px solid #333B42;
           <span class="ph-n">Fase 05 · <b>Sigue habiendo salida</b></span>
           <h3>Adjudicación</h3>
           <p>Alguien se ha quedado el inmueble, normalmente el propio fondo. Tú sigues viviendo allí, y esa es precisamente tu posición de fuerza.</p>
-          <div class="can"><b>Qué se hace</b><span>Se negocia desde dentro: o una indemnización de salida que merezca la pena, o la recompra de la vivienda libre de cargas. No aceptes la primera oferta del fondo sin valorarla.</span></div>
+          <div class="can"><b>Qué se hace</b><span>Se defiende tu permanencia en la vivienda y se negocia con el fondo desde dentro. No aceptes su primera oferta sin que alguien la valore contigo.</span></div>
         </article>
 
         <article class="ph late" id="f6" data-n="06" data-t="Lanzamiento señalado" data-m="13" data-l="hasta el último día" data-h="Llama aunque creas que es tarde.">
@@ -522,16 +538,34 @@ footer .disclaimer{border-top:1px solid #333B42;border-bottom:1px solid #333B42;
   <div class="w fee-g">
     <div>
       <span class="tag">Honorarios</span>
-      <h2 class="wipe">Hasta que tú no ganes, nosotros tampoco</h2>
-      <p class="lead">En la gestión de venta, del diferencial que queda tras liquidar la deuda tú te quedas el 90%. Nuestra factura es el 10% restante.</p>
-      <p class="note2">El estudio de viabilidad inicial es gratuito, y la mayoría de los procedimientos se trabajan a éxito.</p>
+      <h2 class="wipe">Estudiar tu caso no cuesta nada</h2>
+      <p class="lead">Revisamos tu documentación y te decimos qué recorrido tiene, sin compromiso y sin que tengas que entender antes lo que pone.</p>
+      <p class="note2"><span class="pend" title="Dato pendiente de confirmar: se mantiene el trabajo a éxito una vez retirada la gestión de venta">La mayoría de los procedimientos se trabajan a éxito: los honorarios se cobran cuando ganas el caso o recuperas tu dinero.</span></p>
     </div>
-    <div class="split" id="split">
-      <div class="row">
-        <div class="you"><span class="pct">90%</span><span class="who">Para ti</span></div>
-        <div class="us"><span class="pct">10%</span></div>
-      </div>
-      <span class="hand">el negocio lo haces tú,<br>no un inversor oportunista</span>
+    <div class="zero rise">
+      <span class="pct">0 €</span>
+      <span class="who">Estudio de viabilidad</span>
+      <span class="hand">y te decimos la verdad,<br>aunque no sea la que esperabas</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="w about-g">
+    <figure class="foto ink">
+      <div class="ph-img"><span>Foto en el despacho<br>pendiente de recibir</span></div>
+      <figcaption class="hand">Óscar, en el despacho de Alicante</figcaption>
+    </figure>
+    <div>
+      <span class="tag">Quiénes somos</span>
+      <h2 class="wipe">Quién está al otro lado del teléfono</h2>
+      <p class="rise">STOP Subastas es una asesoría jurídica y financiera con despacho en Alicante, dirigida por Óscar Munar. Llevamos más de 15 años en operaciones relacionadas con deuda bancaria, y eso significa conocer por dentro cómo trabajan los bancos y los fondos.</p>
+      <p class="rise"><span class="pend" title="Texto pendiente: lo redacta o lo dicta el cliente">Aquí van dos o tres líneas sobre el equipo: quiénes sois, cuántos y con qué formación.</span></p>
+      <ul class="facts">
+        <li><b>+15</b><span>años en el sector de la deuda bancaria</span></li>
+        <li><b>+50</b><span>despachos de abogados colaboradores</span></li>
+        <li><b>ALC</b><span>C/ Astrónomo Comas Sola 1, Alicante</span></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -539,17 +573,16 @@ footer .disclaimer{border-top:1px solid #333B42;border-bottom:1px solid #333B42;
 <section class="svc" id="servicios">
   <div class="w">
     <div class="svc-head">
-      <div><span class="tag">Áreas de trabajo</span><h2 class="wipe">Siete frentes abiertos a la vez</h2></div>
+      <div><span class="tag">Áreas de trabajo</span><h2 class="wipe">Seis frentes abiertos a la vez</h2></div>
       <p class="rise">Un expediente hipotecario nunca es un solo problema. Normalmente hay deuda, acoso, ficheros de morosidad y cláusulas mal cobradas, todo junto.</p>
     </div>
     <ol class="idx">
       <li><span class="k">01</span><h3>Defensa hipotecaria y subastas</h3><p>Actuación de urgencia para paralizar subastas inminentes y suspender lanzamientos. Se defiende el derecho de permanencia de propietarios, familiares e inquilinos con contrato vigente.</p></li>
-      <li><span class="k">02</span><h3>Gestión de venta a éxito</h3><p>Negociamos una quita con el fondo, vendemos a un comprador finalista al precio real y tú cobras la diferencia. Funciona incluso si la vivienda ya es del banco y sigues viviendo en ella.</p></li>
-      <li><span class="k">03</span><h3>Ley de Segunda Oportunidad</h3><p>Si la deuda es inasumible, los abogados tramitan la Exoneración del Pasivo Insatisfecho para cancelar legalmente las deudas de particulares, autónomos y empresas.</p></li>
-      <li><span class="k">04</span><h3>Cese del acoso telefónico</h3><p>Exigimos el fin de las llamadas a ti, a tu entorno y a tu trabajo, y asumimos todas las comunicaciones con el acreedor.</p></li>
-      <li><span class="k">05</span><h3>Baja de ficheros de morosidad</h3><p>Cancelación urgente en ASNEF, Equifax o Badexcug y, si procede, reclamación por vulneración del derecho al honor.</p></li>
-      <li><span class="k">06</span><h3>Reclamaciones bancarias</h3><p>Nulidad de cláusulas abusivas en hipotecas, préstamos y tarjetas revolving: gastos de formalización, comisiones ilícitas, intereses usurarios y productos vinculados.</p></li>
-      <li><span class="k">07</span><h3>Intermediación jurídica</h3><p>Más de 50 despachos colaboradores cubriendo todas las áreas. Llama y te buscamos el abogado que resuelva tu problema concreto.</p></li>
+      <li><span class="k">02</span><h3>Ley de Segunda Oportunidad</h3><p>Si la deuda es inasumible, los abogados tramitan la Exoneración del Pasivo Insatisfecho para cancelar legalmente las deudas de particulares, autónomos y empresas.</p></li>
+      <li><span class="k">03</span><h3>Cese del acoso telefónico</h3><p>Exigimos el fin de las llamadas a ti, a tu entorno y a tu trabajo, y asumimos todas las comunicaciones con el acreedor.</p></li>
+      <li><span class="k">04</span><h3>Baja de ficheros de morosidad</h3><p>Cancelación urgente en ASNEF, Equifax o Badexcug y, si procede, reclamación por vulneración del derecho al honor.</p></li>
+      <li><span class="k">05</span><h3>Reclamaciones bancarias</h3><p>Nulidad de cláusulas abusivas en hipotecas, préstamos y tarjetas revolving: gastos de formalización, comisiones ilícitas, intereses usurarios y productos vinculados.</p></li>
+      <li><span class="k">06</span><h3>Intermediación jurídica</h3><p>Más de 50 despachos colaboradores cubriendo todas las áreas. Llama y te buscamos el abogado que resuelva tu problema concreto.</p></li>
     </ol>
   </div>
 </section>
@@ -560,22 +593,15 @@ footer .disclaimer{border-top:1px solid #333B42;border-bottom:1px solid #333B42;
     <h2 class="wipe">No solo al titular de la hipoteca</h2>
     <div class="tabs" role="tablist" aria-label="A quién defendemos">
       <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Soy el propietario</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Soy familiar o inquilino</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Quiero comprarla</button>
-    </div>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Soy familiar o inquilino</button>    </div>
     <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
-      <p>Peleamos para que no pierdas tu casa. Y si decides vender —o ya la has perdido pero sigues viviendo allí— negociamos el descuento con el fondo y la venta, para que te marches con capital en el bolsillo.</p>
-      <ul><li><b>A</b>Freno al acoso telefónico y a las visitas a domicilio</li><li><b>B</b>Reclamación de lo cobrado de más en la hipoteca</li><li><b>C</b>Venta con quita negociada y el 90% del diferencial para ti</li></ul>
+      <p>Peleamos para que no pierdas tu casa: frenamos el acoso, revisamos lo que te cobraron de más al contratar la hipoteca y defendemos el procedimiento en cada una de sus fases.</p>
+      <ul><li><b>A</b>Freno al acoso telefónico y a las visitas a domicilio</li><li><b>B</b>Reclamación de lo cobrado de más en la hipoteca</li><li><b>C</b>Defensa en la ejecución, la subasta y el lanzamiento</li></ul>
     </div>
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
       <p>La Ley de Arrendamientos Urbanos te ampara frente a la ejecución hipotecaria. Quien se adjudique la vivienda está obligado a subrogarse en tu contrato y respetar tus plazos.</p>
       <ul><li><b>A</b>Notificación al juzgado para proteger tu permanencia</li><li><b>B</b>Negociación de una indemnización si prefieres salir</li><li><b>C</b>Abogados para que conozcas y defiendas tus derechos</li></ul>
-    </div>
-    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-      <p>Junto con el propietario trazamos una estrategia legal y financiera que permita adquirir la propiedad libre de cargas, en un único acto notarial.</p>
-      <ul><li><b>A</b>Compra a precio real, no de subasta</li><li><b>B</b>Liberación de cargas en el mismo acto</li><li><b>C</b>Operación cerrada con todas las partes de acuerdo</li></ul>
-    </div>
-  </div>
+    </div>  </div>
 </section>
 
 <section class="faq" id="preguntas">
@@ -591,20 +617,16 @@ footer .disclaimer{border-top:1px solid #333B42;border-bottom:1px solid #333B42;
         <p>En España el banco no puede quitarte la vivienda si no es a través de un procedimiento judicial, que termina cuando el juzgado saca el inmueble a subasta pública en el BOE. Cualquiera puede pujar. Si las pujas superan la deuda, el sobrante va a otros acreedores o a ti; el problema es que eso ocurre pocas veces, y si no se actúa antes puedes quedarte sin vivienda y con deuda.</p>
       </details>
       <details>
-        <summary>¿Puedo vender mi vivienda si ya está en un proceso de ejecución?</summary>
-        <p>Sí, y suele ser la salida más rentable si tienes otro lugar donde vivir. Negociamos una reducción de la deuda con el fondo y buscamos comprador; todo se formaliza en un mismo acto notarial que te libera de las cargas y te entrega el 90% del beneficio de la operación.</p>
-      </details>
-      <details>
         <summary>Soy inquilino y ha llegado una notificación de embargo del propietario. ¿Me van a echar?</summary>
         <p>La Ley de Arrendamientos Urbanos te ampara frente a ejecuciones hipotecarias si tienes los papeles en regla: quien se adjudique la vivienda debe subrogarse en tu contrato y respetar sus plazos. Notificamos tu situación al juzgado o negociamos una indemnización, lo que prefieras.</p>
       </details>
       <details>
         <summary>El banco ya se ha quedado mi casa. ¿Queda algo por hacer?</summary>
-        <p>Sí, dos caminos. Si quieres irte, con la gestión de venta a éxito se puede obtener un capital para empezar de nuevo: no aceptes la indemnización del fondo sin escuchar antes una valoración. Si no quieres o no puedes irte, los abogados colaboradores estudian tu caso concreto para defender tu permanencia.</p>
+        <p>Sí. Mientras sigas viviendo en ella conservas derechos, y no deberías aceptar la primera oferta del fondo sin que alguien la valore contigo. Los abogados colaboradores estudian tu caso concreto para defender tu permanencia y negociar por ti.</p>
       </details>
       <details>
         <summary>¿Cuánto cuesta? ¿Hay que pagar por adelantado?</summary>
-        <p>El estudio de viabilidad inicial es gratuito. La gran mayoría de los procedimientos se trabajan a éxito: los honorarios se cobran únicamente cuando ganas el caso, recuperas tu dinero o se efectúa la venta del inmueble.</p>
+        <p>El estudio de viabilidad inicial es gratuito. La gran mayoría de los procedimientos se trabajan a éxito: los honorarios se cobran únicamente cuando ganas el caso o recuperas tu dinero.</p>
       </details>
     </div>
   </div>
@@ -739,7 +761,7 @@ footer .disclaimer{border-top:1px solid #333B42;border-bottom:1px solid #333B42;
       o.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
-  $$('.rise,.wipe,.ink,#split').forEach(function(el){ obs.observe(el); });
+  $$('.rise,.wipe,.ink').forEach(function(el){ obs.observe(el); });
 
   /* Red de seguridad: si el observador no ha revelado nada (pestaña en
      segundo plano, prerender, motor sin soporte), se muestra todo tal cual.

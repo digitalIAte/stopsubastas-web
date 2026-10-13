@@ -4,6 +4,8 @@ Propuestas de portada para [stopsubastas.com](https://stopsubastas.com/), de **S
 
 Tres direcciones de portada para que el cliente elija una y sobre ella se desarrolle la web completa.
 
+**Estado (13 oct 2026): el cliente ha elegido Plazo.** A petición suya se ha retirado de esa propuesta toda referencia a la gestión de venta a éxito (se ofrece en persona, caso a caso) y se ha añadido un bloque breve de «Quiénes somos» a la espera de la foto del despacho. Umbral y Balanza quedan como estaban, descartadas.
+
 ## Las tres propuestas
 
 | | Idea de partida | Dice de la marca | Capta a |
