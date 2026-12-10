@@ -9,7 +9,7 @@ siguiente `build` los borra.
 | Dónde | Antes | Ahora | Por qué |
 |---|---|---|---|
 | `<title>` y `og:title` | STOP Subastas · Que gane tu familia | Defensa ante subastas y ejecuciones hipotecarias \| STOP Subastas | El título es lo que sale en Google: tiene que decir qué se hace, no el eslogan |
-| Antetítulo del hero | Asesoría jurídica y financiera | Ejecuciones hipotecarias, subastas y desahucios | Quien llega con una notificación reconoce su problema en el primer vistazo |
+| Antetítulo del hero | Asesoría jurídica y financiera | Hipoteca, subasta, desahucio | Quien llega con una notificación reconoce su problema en el primer vistazo |
 | Cómo trabajamos (H2) | Te ayudamos a encontrar la solución. | De la primera llamada a tu situación resuelta. | La frase anterior vale para cualquier negocio; la nueva describe los 4 pasos |
 | Cuestionario (H2) | Cuéntanos tu caso. | ¿Qué opciones tienes? | Habla de lo que gana quien responde, no de lo que nos da |
 | Cuestionario (entradilla) | Responde a este breve cuestionario para ver qué posibilidades tienes. | Elige tu situación y responde unas preguntas cortas. En dos minutos verás una orientación y, si quieres, te llamamos. | Dice cuánto cuesta (2 min) y qué pasa al final |
