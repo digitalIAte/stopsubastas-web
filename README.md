@@ -6,6 +6,24 @@ Tres direcciones de portada para que el cliente elija una y sobre ella se desarr
 
 **Estado (13 oct 2026): el cliente ha elegido Plazo.** A petición suya se ha retirado de esa propuesta toda referencia a la gestión de venta a éxito (se ofrece en persona, caso a caso) y se ha añadido un bloque breve de «Quiénes somos» a la espera de la foto del despacho. Umbral y Balanza quedan como estaban, descartadas.
 
+## Web completa (vista previa 10 dic 2026)
+
+En [`web/`](web/): la web entera que montó el socio (13 páginas, cuestionario por situación, formulario con
+`enviar.php` para Hostinger), con un repaso de copy encima. Los cambios y el porqué están en
+[`web/COPY.md`](web/COPY.md). Es HTML compilado: los cambios hay que llevarlos también a su `contenido/*.json`.
+
+En GitHub Pages el formulario no envía (no hay PHP) y lo avisa; en Hostinger funciona.
+
+**Datos que hay que confirmar con Óscar antes de publicar** (salen de la vista previa y chocan con lo anterior
+o no tienen fuente):
+
+- Despachos colaboradores: la web dice **+15**; la web antigua y las tarjetas, **más de 50**. Y los «más de 15 años» de la marca han desaparecido.
+- Dirección: la web pone **Sant Bartomeu 35, El Campello**; las propuestas (de las tarjetas), **Astrónomo Comas Solá 1, Alicante**.
+- «+25 años» de los abogados senior, docentes de la Universidad de Alicante, Outman Amal como socio director, nota del fundador.
+- Datos registrales del aviso legal (hoja A-206121, marca M4419700).
+- «Te llamamos en menos de 24 h» y «Atendemos en toda España»: seguían pendientes.
+- Fotos: socios juntos, cada socio y el despacho.
+
 ## Las tres propuestas
 
 | | Idea de partida | Dice de la marca | Capta a |
