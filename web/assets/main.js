@@ -1,0 +1,497 @@
+// STOP Subastas — interacción. La web se puede leer entera sin JavaScript.
+document.documentElement.classList.remove('no-js');
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Apertura de la portada: el sello STOP tapa la pantalla y, al deslizar (rueda, dedo o teclado), crece y se abre
+  // como una ventana octogonal hasta dejar ver la portada. La página no se mueve mientras tanto.
+  // No se muestra si se prefiere sin movimiento, si se entra a un punto concreto (#…) o si la página ya estaba bajada.
+  // Se abre sola en cuanto cae el sello y solo la primera vez de cada visita: quien llega con miedo no puede
+  // encontrarse una pantalla negra esperando un gesto (9 dic 2026).
+  const intro = $('[data-intro]');
+  if (intro) {
+    // La decisión de mostrarla la toma un script mínimo en el <head> de la portada (html.intro-on antes de pintar),
+    // para que no asome la portada un instante antes del velo.
+    const raiz = document.documentElement;
+    if (!raiz.classList.contains('intro-on') || window.scrollY > 4) { raiz.classList.remove('intro-on'); intro.remove(); }
+    else {
+      raiz.classList.add('intro-js');
+      try { sessionStorage.setItem('intro', '1'); } catch (e) {}
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      raiz.classList.add('intro-on');
+      const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      let objetivo = 0; let p = 0; let raf = 0; let s0 = 200; let y0 = null; let hecho = false;
+      const medir = () => { s0 = Math.round(lim(innerWidth * .28, 150, 260)); intro.style.setProperty('--s0', s0 + 'px'); };
+      const pintar = () => {
+        const W = innerWidth; const H = innerHeight;
+        const a0 = s0 * 64 / 140 * .82;                                 // la ventana nace dentro del sello
+        const aMax = Math.max(W / 2, H / 2, (W + H) / 2 / 1.4142) + 8;   // lo justo para cubrir la pantalla
+        const a = p <= 0 ? 0 : a0 + (aMax - a0) * p * p;
+        intro.style.setProperty('--r', a.toFixed(1) + 'px');
+        intro.style.setProperty('--ss', (p <= 0 ? 1 : a / a0).toFixed(3));
+        intro.style.setProperty('--so', lim(1 - p * 2.4).toFixed(3));
+        intro.style.setProperty('--so-baja', lim(p * 4).toFixed(3));
+      };
+      let sola = 0;
+      const fin = () => {
+        if (hecho) return; hecho = true;
+        clearTimeout(sola);
+        raiz.classList.remove('intro-on');
+        intro.remove();
+        removeEventListener('wheel', rueda); removeEventListener('touchstart', toca); removeEventListener('touchmove', mueve); removeEventListener('keydown', tecla);
+        window.scrollTo(0, 0);
+      };
+      const bucle = () => {
+        p += (objetivo - p) * .11;
+        if (Math.abs(objetivo - p) < .002) p = objetivo;
+        pintar();
+        if (p >= 1) return fin();
+        raf = p === objetivo ? 0 : requestAnimationFrame(bucle);
+      };
+      // Pasado un poco, la apertura se completa sola (un gesto corto basta)
+      const empuja = (d) => { objetivo = lim(objetivo + d); if (objetivo > .18) objetivo = 1; if (!raf) raf = requestAnimationFrame(bucle); };
+      const rueda = (e) => { e.preventDefault(); const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY; empuja(d / (innerHeight * .8)); };
+      const toca = (e) => { y0 = e.touches[0].clientY; };
+      const mueve = (e) => { e.preventDefault(); if (y0 === null) return; const y = e.touches[0].clientY; empuja((y0 - y) / (innerHeight * .5)); y0 = y; };
+      const tecla = (e) => {
+        if (['ArrowDown', 'PageDown', ' ', 'End', 'Enter'].includes(e.key)) { e.preventDefault(); empuja(1); }
+        else if (e.key === 'Tab') fin();
+      };
+      addEventListener('wheel', rueda, { passive: false });
+      addEventListener('touchstart', toca, { passive: true });
+      addEventListener('touchmove', mueve, { passive: false });
+      addEventListener('keydown', tecla);
+      intro.addEventListener('click', () => empuja(1));
+      addEventListener('resize', () => { medir(); pintar(); });
+      medir(); pintar();
+      // Red de seguridad: si el navegador no pinta fotogramas (pestaña en segundo plano), se quita igualmente.
+      sola = setTimeout(() => { empuja(1); sola = setTimeout(fin, 1600); }, Math.max(0, 1100 - performance.now()));
+    }
+  }
+
+  // Cabecera con línea al hacer scroll + barra de cita en móvil
+  const header = $('#header');
+  const barra = $('.barra-movil');
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle('is-scrolled', y > 4);
+    if (barra) {
+      const finPagina = window.innerHeight + y > document.body.scrollHeight - 420;
+      barra.classList.toggle('is-visible', y > 520 && !finPagina);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Menú desplegable (arriba a la izquierda, en todas las pantallas)
+  const btn = $('.menu-btn');
+  const menu = $('#menu-movil');
+  if (btn && menu) {
+    const set = (open) => { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); menu.hidden = !open; };
+    btn.addEventListener('click', () => set(menu.hidden));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) set(false); });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  }
+
+  // Hoja del juzgado: al tocarla (móvil) o hacer clic (ordenador) se amplía en el centro de la pantalla; al tocar otra
+  // vez, deslizar o pulsar Esc vuelve a su sitio. En el móvil está pequeñita detrás del titular; en ordenador, al lado.
+  const hojaBox = $('.hero__notif');
+  const hojaIn = hojaBox && hojaBox.parentElement;
+  if (hojaBox && hojaIn) {
+    const movil = window.matchMedia('(max-width: 999px)');
+    const raiz = document.documentElement;
+    let abierta = false;
+    const velo = document.createElement('div');
+    velo.className = 'hoja-velo';
+    velo.setAttribute('aria-hidden', 'true');
+    hojaIn.appendChild(velo);
+    // Anima del rectángulo «de» a la posición actual (técnica FLIP: solo transform)
+    const hoja = $('.notif', hojaBox) || hojaBox;
+    const hueco = document.createElement('div');
+    hueco.setAttribute('aria-hidden', 'true');
+    const anima = (de) => {
+      hojaBox.style.transform = '';
+      const a = hoja.getBoundingClientRect();
+      hojaBox.style.transition = 'none';
+      hojaBox.style.transformOrigin = '0 0';
+      hojaBox.style.transform = `translate(${de.left - a.left}px, ${de.top - a.top}px) scale(${de.width / a.width}, ${de.height / a.height})`;
+      hojaBox.getBoundingClientRect();
+      hojaBox.style.transition = motionOk ? 'transform .45s cubic-bezier(.2, .8, .2, 1)' : 'none';
+      hojaBox.style.transform = '';
+    };
+    const abrir = () => {
+      const de = hoja.getBoundingClientRect();
+      const z0 = parseFloat(getComputedStyle(hoja).zoom) || 1;
+      const ancho = hojaBox.offsetWidth / z0, alto = hojaBox.offsetHeight / z0;
+      const tope = movil.matches ? 1.15 : Math.max(1, 680 / ancho);
+      const zg = Math.min((window.innerWidth - 32) / ancho, (window.innerHeight - 48) / alto, tope);
+      hojaBox.style.setProperty('--zg', zg.toFixed(3));
+      const w = ancho * zg, h = alto * zg;
+      // En ordenador la hoja ocupa su columna: se deja un hueco del mismo tamaño para que el titular no se mueva
+      if (!movil.matches) {
+        hueco.style.width = hojaBox.offsetWidth + 'px'; hueco.style.height = hojaBox.offsetHeight + 'px';
+        hojaBox.before(hueco);
+        hoja.style.width = ancho + 'px'; hojaBox.style.width = 'auto';
+      }
+      hojaBox.classList.add('is-grande');
+      raiz.classList.add('hoja-grande');
+      hojaBox.style.left = Math.round((window.innerWidth - w) / 2) + 'px';
+      hojaBox.style.top = Math.round(Math.max(16, (window.innerHeight - h) / 2)) + 'px';
+      anima(de);
+      abierta = true;
+    };
+    const cerrar = () => {
+      if (!abierta) return;
+      const de = hoja.getBoundingClientRect();
+      hojaBox.classList.remove('is-grande');
+      raiz.classList.remove('hoja-grande');
+      hojaBox.style.left = ''; hojaBox.style.top = '';
+      hueco.remove(); hoja.style.width = ''; hojaBox.style.width = '';
+      anima(de);
+      abierta = false;
+    };
+    hojaIn.addEventListener('click', (e) => {
+      if (abierta) { e.preventDefault(); cerrar(); return; }
+      if (e.target.closest('a, button, input, label, [contenteditable]')) return;
+      const r = hojaBox.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) abrir();
+    });
+    window.addEventListener('scroll', cerrar, { passive: true });
+    window.addEventListener('resize', cerrar);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+  }
+
+  // Titular: la palabra tachada rota (el banco → el fondo buitre → el inversor) y la raya se dibuja en cada cambio.
+  // Con «reducir movimiento» se queda fija en la primera, ya tachada.
+  const rota = $('[data-rota]');
+  if (rota && motionOk) {
+    const palabras = $$('.tachado', rota);
+    let actual = 0;
+    document.documentElement.classList.add('js-rota');
+    const tachar = (el) => setTimeout(() => el.classList.add('is-tachado'), 380);
+    tachar(palabras[0]);
+    if (palabras.length > 1) {
+      setInterval(() => {
+        if (document.hidden) return;
+        palabras[actual].classList.remove('is-on', 'is-tachado');
+        actual = (actual + 1) % palabras.length;
+        palabras[actual].classList.add('is-on');
+        tachar(palabras[actual]);
+      }, 2500);
+    }
+  }
+
+  // Aparición suave al hacer scroll (solo lo que aún no está a la vista).
+  if (motionOk && 'IntersectionObserver' in window) {
+    const targets = $$('.sec__head, .perfiles > li, .datos > li, .faq-inicio .faq, .intro > div, .linea-tiempo > li, .roles > li, .equipo > li, .bloque, .checks, .cierre, .faq-tema, .socios > li, .carta, .red > div');
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      const i = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      el.style.setProperty('--d', Math.min(i, 4) * 80 + 'ms');
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  }
+
+  // Buscador de preguntas frecuentes
+  const q = $('[data-faq-buscar]');
+  if (q) {
+    const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    const vacio = $('[data-faq-vacio]');
+    q.addEventListener('input', () => {
+      const v = norm(q.value);
+      let alguna = false;
+      $$('[data-faq-tema]').forEach((tema) => {
+        let visibles = 0;
+        $$('[data-faq-item]', tema).forEach((it) => {
+          const ok = !v || norm(it.textContent).includes(v);
+          it.hidden = !ok;
+          if (ok) visibles++;
+          if (v && ok) it.open = true;
+        });
+        tema.hidden = !visibles;
+        alguna ||= visibles > 0;
+      });
+      vacio.hidden = alguna;
+    });
+  }
+
+  // Formularios de cita: validan y envían a enviar.php (script propio en Hostinger).
+  // Sin JavaScript, el formulario se envía igual y enviar.php muestra una página de respuesta.
+  const abierto = String(Date.now());
+  $$('[data-form-t]').forEach((i) => { i.value = abierto; });
+  $$('[data-form-cita]').forEach((form) => {
+    const err = $('.form__err', form);
+    const ok = $('.form__ok', form);
+    const boton = $('button[type=submit]', form);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const bad = $$('[required]', form).filter((f) => (f.type === 'checkbox' ? !f.checked : !f.value.trim()));
+      $$('[aria-invalid]', form).forEach((f) => f.removeAttribute('aria-invalid'));
+      if (bad.length) {
+        bad.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+        err.textContent = form.dataset.err;
+        err.hidden = false;
+        bad[0].focus();
+        return;
+      }
+      err.hidden = true;
+      // Vista previa en GitHub Pages: allí no hay PHP, así que no se intenta el envío.
+      if (/github\.io$/.test(location.hostname)) {
+        err.textContent = 'Vista previa: el envío se activará cuando la web esté publicada en stopsubastas.com. Mientras, llámanos o escríbenos por WhatsApp al 603 67 80 93.';
+        err.hidden = false;
+        return;
+      }
+      const txt = boton.innerHTML;
+      boton.disabled = true;
+      boton.textContent = form.dataset.enviando;
+      try {
+        const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const j = await r.json();
+        if (!j.ok) { err.textContent = j.mensaje || form.dataset.errEnvio; err.hidden = false; return; }
+        form.reset();
+        $$('.field, .form__row, .form__legal, button[type=submit]', form).forEach((el) => { el.hidden = true; });
+        ok.hidden = false;
+        ok.focus();
+      } catch (x) {
+        err.textContent = form.dataset.errEnvio;
+        err.hidden = false;
+      } finally {
+        boton.disabled = false;
+        boton.innerHTML = txt;
+      }
+    });
+  });
+
+  // Portada: elegir caso. Al pulsar un caso se ven algunas de sus preguntas y el botón para empezar.
+  const caso = $('[data-caso]');
+  if (caso) {
+    const tabs = $$('[data-caso-tab]', caso);
+    const pista = $('[data-caso-pista]', caso);
+    const ver = (id) => {
+      tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.casoTab === id)));
+      $$('[data-caso-panel]', caso).forEach((p) => { p.hidden = p.dataset.casoPanel !== id; });
+      if (pista) pista.hidden = true;
+    };
+    tabs.forEach((b, k) => {
+      b.addEventListener('click', () => ver(b.dataset.casoTab));
+      b.addEventListener('keydown', (e) => {
+        const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!d) return;
+        const n = tabs[(k + d + tabs.length) % tabs.length]; n.focus(); ver(n.dataset.casoTab);
+      });
+    });
+  }
+
+  // Cómo trabajamos: la barra avanza con el scroll y enciende los pasos 1 → 4 (quieta y completa si se prefiere sin movimiento).
+  const proceso = $('[data-proceso]');
+  if (proceso) {
+    const items = $$('li:not(.proceso__barra)', proceso);
+    const barra = $('.proceso__barra', proceso);
+    const pintar = () => {
+      const r = proceso.getBoundingClientRect();
+      const av = motionOk ? Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (r.height + innerHeight * .2))) : 1;
+      barra.style.setProperty('--avance', av.toFixed(3));
+      items.forEach((li, i) => li.classList.toggle('is-on', av >= i / items.length + .02 || av === 1));
+    };
+    pintar();
+    addEventListener('scroll', pintar, { passive: true });
+    addEventListener('resize', pintar);
+  }
+
+  // Cuestionario de «Tu situación»: elegir caso → preguntas (una por pantalla) → resultado → datos de contacto.
+  // La puntuación interna se calcula aquí con las reglas de diagnostico.json y solo viaja en el formulario.
+  const diag = $('[data-diag]');
+  const datosEl = $('#diag-datos');
+  if (diag && datosEl) {
+    const D = JSON.parse(datosEl.textContent);
+    const T = D.textos;
+    const panels = Object.fromEntries($$('[data-panel]', diag).map((p) => [p.dataset.panel, p]));
+    const steps = $$('.diag__steps li', diag);
+    const bar = $('[data-diag-bar]', diag);
+    const ayuda = $('[data-diag-ayuda]', diag);
+    let perfil = null;
+    let i = 0;
+    let resp = [];   // por pregunta: lista de índices elegidos, o { anio } si escribió el año
+
+    const mostrar = (nombre, paso, pct) => {
+      Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== nombre; });
+      steps.forEach((s, j) => {
+        s.classList.toggle('hecho', j + 1 < paso);
+        if (j + 1 === paso) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+      });
+      bar.style.setProperty('--p', pct + '%');
+    };
+    const scrollArriba = () => {
+      const top = diag.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 16;
+      if (Math.abs(window.scrollY - top) > 40) window.scrollTo({ top, behavior: motionOk ? 'smooth' : 'auto' });
+    };
+    const elegir = () => { perfil = null; mostrar('elegir', 1, 8); };
+    const siguiente = () => { const P = D.perfiles[perfil]; if (i + 1 < P.preguntas.length) { i++; pregunta(); } else resultado(); };
+    const boton = (html, cls = 'opcion') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; return b; };
+    const letra = (k) => `<span class="opcion__l">${String.fromCharCode(65 + k)}</span>`;
+
+    const pregunta = () => {
+      const P = D.perfiles[perfil];
+      const Q = P.preguntas[i];
+      $$('[data-diag-perfil]', diag).forEach((el) => { el.innerHTML = P.titulo; });
+      $('[data-diag-progreso]', diag).textContent = T.progreso.replace('{n}', i + 1).replace('{total}', P.preguntas.length);
+      const h = $('[data-diag-q]', diag);
+      h.innerHTML = Q.texto;
+      const opts = $('[data-diag-opts]', diag);
+      opts.innerHTML = '';
+      opts.setAttribute('aria-label', h.textContent);
+      opts.className = 'diag__opts' + (Q.tipo === 'varias' ? ' diag__opts--varias' : '');
+      ayuda.hidden = Q.tipo !== 'varias';
+      ayuda.innerHTML = Q.tipo === 'varias' ? T.varias : '';
+      const previa = resp[i];
+
+      if (Q.tipo === 'año') {
+        // El visitante escribe el año; también puede contestar «No lo sé».
+        const fila = document.createElement('div');
+        fila.className = 'opcion-anio';
+        const idIn = `diag-anio-${i}`;
+        fila.innerHTML = `<label for="${idIn}" class="visually-hidden">${T.anio}</label><input id="${idIn}" type="text" inputmode="numeric" maxlength="4" placeholder="${T.anio}" autocomplete="off">`;
+        const input = $('input', fila);
+        const seguir = boton(T.continuar, 'btn btn--granate');
+        const valido = () => /^(19|20)\d\d$/.test(input.value.trim()) && Number(input.value) <= new Date().getFullYear();
+        if (previa && previa.anio) input.value = previa.anio;
+        seguir.disabled = !valido();
+        input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 4); seguir.disabled = !valido(); });
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && valido()) seguir.click(); });
+        seguir.addEventListener('click', () => { resp[i] = { anio: input.value.trim() }; siguiente(); });
+        fila.appendChild(seguir);
+        opts.appendChild(fila);
+        Q.respuestas.forEach((r, k) => {
+          const b = boton(`${letra(k)}<span>${r.texto}</span>`);
+          b.addEventListener('click', () => { resp[i] = [k]; siguiente(); });
+          opts.appendChild(b);
+        });
+      } else if (Q.tipo === 'varias') {
+        // Varias respuestas; «No lo sé» es excluyente.
+        const elegidas = new Set(Array.isArray(previa) ? previa : []);
+        const seguir = boton(T.continuar, 'btn btn--granate diag__seguir');
+        const pintar = () => {
+          $$('.opcion', opts).forEach((b, k) => b.setAttribute('aria-pressed', String(elegidas.has(k))));
+          seguir.disabled = !elegidas.size;
+        };
+        Q.respuestas.forEach((r, k) => {
+          const exclusiva = r.etiquetas.includes('nolose');
+          const b = boton(`<span class="opcion__l opcion__l--check" aria-hidden="true"></span><span>${r.texto}</span>`);
+          b.addEventListener('click', () => {
+            if (elegidas.has(k)) elegidas.delete(k);
+            else {
+              if (exclusiva) elegidas.clear();
+              else Q.respuestas.forEach((x, j) => { if (x.etiquetas.includes('nolose')) elegidas.delete(j); });
+              elegidas.add(k);
+            }
+            pintar();
+          });
+          opts.appendChild(b);
+        });
+        seguir.addEventListener('click', () => { resp[i] = [...elegidas].sort(); siguiente(); });
+        opts.appendChild(seguir);
+        pintar();
+      } else {
+        Q.respuestas.forEach((r, k) => {
+          const b = boton(`${letra(k)}<span>${r.texto}</span>`);
+          if (Array.isArray(previa) && previa.includes(k)) b.classList.add('is-previa');
+          b.addEventListener('click', () => { resp[i] = [k]; siguiente(); });
+          opts.appendChild(b);
+        });
+      }
+      mostrar('pregunta', 2, 15 + (70 * i) / P.preguntas.length);
+      panels.pregunta.style.animation = 'none'; void panels.pregunta.offsetWidth; panels.pregunta.style.animation = '';
+      h.focus({ preventScroll: true });
+      scrollArriba();
+    };
+
+    // Puntuación interna (reglas en diagnostico.json → «puntuacion»). El visitante no la ve.
+    const valorar = () => {
+      const P = D.perfiles[perfil];
+      const R = D.puntuacion;
+      const etiquetas = [];
+      let dudas = 0;
+      P.preguntas.forEach((Q, j) => {
+        const r = resp[j];
+        if (!Array.isArray(r)) return;
+        const et = r.flatMap((k) => Q.respuestas[k].etiquetas);
+        if (et.includes('nolose') || et.includes('otra')) dudas++;
+        etiquetas.push(...et);
+      });
+      const tiene = (x) => etiquetas.includes(x);
+      const num = (pref) => { const e = etiquetas.find((x) => x.startsWith(pref)); return e ? Number(e.slice(pref.length)) : null; };
+      const deuda = num('deuda-hasta:');
+      const valor = num('valor-desde:');
+      const patrimonio = tiene('patrimonio') || (deuda !== null && valor !== null && valor >= deuda);
+      const urgencia = tiene('urgencia-alta') ? 'alta' : tiene('urgencia-media') ? 'media' : 'baja';
+      const acreedor = tiene('acreedor-fondo') ? 'fondo o gestora' : tiene('acreedor-banco') ? 'banco original' : tiene('acreedor-particular') ? 'particular' : 'sin dato';
+      const capacidad = tiene('capacidad-si') ? 'sí' : tiene('capacidad-no') ? 'ahora no' : 'sin dato';
+      const encajeBajo = tiene('vacia') && tiene('capacidad-no');
+      const puntos = Object.entries(R.puntos).reduce((n, [k, v]) => n + ((k === 'patrimonio' ? patrimonio : tiene(k)) ? v : 0), 0);
+      const proporcion = dudas / P.preguntas.length;
+      const clave = encajeBajo ? 'casoParticular'
+        : urgencia === 'alta' ? 'prioritario'
+        : proporcion >= R.casoParticularDesde ? 'casoParticular'
+        : puntos >= R.interesanteDesde ? 'interesante' : 'seguimiento';
+      const indicadores = [`Urgencia: ${urgencia}`, `Patrimonio a proteger: ${patrimonio ? 'sí' : 'no'}`, `Acreedor: ${acreedor}`, `Capacidad de pago: ${capacidad}`,
+        `Encaje: ${encajeBajo ? 'bajo (vivienda vacía y sin capacidad de pago)' : 'normal'}`, `Puntos: ${puntos}`, `«No lo sé» u «Otra»: ${dudas} de ${P.preguntas.length}`].join(' · ');
+      const respuestas = P.preguntas.map((Q, j) => {
+        const r = resp[j];
+        const txt = r && !Array.isArray(r) ? r.anio : (r || []).map((k) => Q.respuestas[k].plano).join(', ');
+        return `${j + 1}. ${Q.plano}\n   → ${txt || '—'}`;
+      }).join('\n');
+      return { clave, indicadores, respuestas };
+    };
+
+    const resultado = () => {
+      const P = D.perfiles[perfil];
+      const v = valorar();
+      const R = D.resultados[v.clave];
+      $$('[data-diag-perfil]', diag).forEach((el) => { el.innerHTML = P.titulo; });
+      $('[data-diag-texto]', diag).innerHTML = R.texto;
+      $('[data-diag-pagina]', diag).href = P.pagina;
+      const f = $('#form-diag');
+      if (f) {
+        $('[data-diag-situacion]', f).value = P.plano;
+        $('[data-diag-valoracion]', f).value = R.nombre;
+        $('[data-diag-indicadores]', f).value = v.indicadores;
+        $('[data-diag-respuestas]', f).value = v.respuestas;
+      }
+      mostrar('resultado', 3, 100);
+      $('[data-diag-rt]', diag).focus({ preventScroll: true });
+      scrollArriba();
+    };
+    const empezar = (id) => { if (!D.perfiles[id]) return elegir(); perfil = id; i = 0; resp = []; pregunta(); };
+
+    $$('[data-elegir]', diag).forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); empezar(a.dataset.elegir); }));
+    $('[data-diag-atras]', diag).addEventListener('click', () => { if (i > 0) { i--; pregunta(); } else elegir(); });
+    $$('[data-diag-reset]', diag).forEach((b) => b.addEventListener('click', () => { elegir(); scrollArriba(); }));
+
+    const pre = new URLSearchParams(location.search).get('perfil');
+    if (pre && D.perfiles[pre]) empezar(pre); else elegir();
+  }
+
+  // Mapa de «Dónde estamos»: Google Maps se carga solo cuando el visitante pulsa «Ver el mapa» (sin cookies de
+  // terceros antes de pedir permiso). Durante la visita se recuerda y el mapa sale directamente en las demás páginas.
+  const mapas = $$('[data-mapa]');
+  const cargarMapa = (m) => {
+    if (m.classList.contains('is-cargado')) return;
+    const f = document.createElement('iframe');
+    f.src = m.dataset.mapa; f.title = m.dataset.titulo || 'Mapa'; f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade'; f.allowFullscreen = true;
+    m.appendChild(f); m.classList.add('is-cargado');
+  };
+  let mapaVisto = false; try { mapaVisto = sessionStorage.getItem('mapa') === '1'; } catch (e) {}
+  mapas.forEach((m) => {
+    if (mapaVisto) cargarMapa(m);
+    const b = $('.mapa__ver', m);
+    if (b) b.addEventListener('click', () => { cargarMapa(m); try { sessionStorage.setItem('mapa', '1'); } catch (e) {} });
+  });
+})();

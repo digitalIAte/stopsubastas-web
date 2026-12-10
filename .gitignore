@@ -2,3 +2,7 @@
 Thumbs.db
 *.log
 _shots/
+
+# Material de entrada del socio (ya copiado a web/)
+STOP Subastas - vista previa*/
+*.zip
